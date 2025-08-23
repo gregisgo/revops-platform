@@ -48,24 +48,11 @@ const sequelize = process.env.DATABASE_URL
       }
     );
 
-// Redis connection (optional - only if REDIS_URL is provided)
+// Redis connection - DISABLED for production deployment
 let redisClient = null;
 
-if (process.env.REDIS_URL) {
-  redisClient = redis.createClient({
-    url: process.env.REDIS_URL
-  });
-  
-  redisClient.on('error', (err) => {
-    console.error('Redis Client Error:', err);
-  });
-  
-  redisClient.on('connect', () => {
-    console.log('Connected to Redis');
-  });
-} else {
-  console.log('Redis not configured - running without Redis caching');
-}
+// Completely disable Redis for now to prevent connection loops
+console.log('Redis disabled - running without Redis caching for production deployment');
 
 // Test database connections
 const testConnections = async () => {
