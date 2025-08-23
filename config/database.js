@@ -1,5 +1,5 @@
 const { Sequelize } = require('sequelize');
-const redis = require('redis');
+// const redis = require('redis'); // DISABLED - causing connection loops
 require('dotenv').config();
 
 // PostgreSQL connection
