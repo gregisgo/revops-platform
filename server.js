@@ -119,6 +119,57 @@ app.get('/health', (req, res) => {
   });
 });
 
+// Database connection test endpoint
+app.get('/db-test', async (req, res) => {
+  try {
+    const { Sequelize } = require('sequelize');
+    
+    console.log('=== Database Connection Test ===');
+    console.log('DATABASE_URL exists:', !!process.env.DATABASE_URL);
+    
+    if (!process.env.DATABASE_URL) {
+      return res.status(500).json({
+        success: false,
+        message: 'DATABASE_URL not found in environment',
+        timestamp: new Date().toISOString()
+      });
+    }
+    
+    const sequelize = new Sequelize(process.env.DATABASE_URL, {
+      dialect: 'postgres',
+      dialectOptions: {
+        ssl: process.env.NODE_ENV === 'production' ? {
+          require: true,
+          rejectUnauthorized: false
+        } : false
+      }
+    });
+    
+    await sequelize.authenticate();
+    const result = await sequelize.query('SELECT version()');
+    await sequelize.close();
+    
+    res.status(200).json({
+      success: true,
+      message: 'Database connection test successful',
+      postgresql_version: result[0][0].version,
+      database_url_exists: !!process.env.DATABASE_URL,
+      timestamp: new Date().toISOString()
+    });
+    
+  } catch (error) {
+    logger.error('Database test failed:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Database test failed: ' + (error.message || error.toString() || 'Unknown error'),
+      error_type: error.name || 'Unknown',
+      error_code: error.code || 'Unknown',
+      parent_error: error.parent ? error.parent.message : null,
+      timestamp: new Date().toISOString()
+    });
+  }
+});
+
 // Manual migration endpoint (for production debugging)
 app.get('/migrate', async (req, res) => {
   try {
@@ -137,6 +188,7 @@ app.get('/migrate', async (req, res) => {
       message: 'Migration failed: ' + (error.message || error.toString() || 'Unknown error'),
       error_type: error.name || 'Unknown',
       error_code: error.code || 'Unknown',
+      parent_error: error.parent ? error.parent.message : null,
       timestamp: new Date().toISOString()
     });
   }
