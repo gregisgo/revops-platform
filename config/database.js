@@ -48,22 +48,24 @@ const sequelize = process.env.DATABASE_URL
       }
     );
 
-// Redis connection
-const redisClient = redis.createClient({
-  host: process.env.REDIS_HOST || 'localhost',
-  port: process.env.REDIS_PORT || 6379,
-  password: process.env.REDIS_PASSWORD || undefined,
-  retryDelayOnFailover: 100,
-  enableOfflineQueue: false,
-});
+// Redis connection (optional - only if REDIS_URL is provided)
+let redisClient = null;
 
-redisClient.on('error', (err) => {
-  console.error('Redis Client Error:', err);
-});
-
-redisClient.on('connect', () => {
-  console.log('Connected to Redis');
-});
+if (process.env.REDIS_URL) {
+  redisClient = redis.createClient({
+    url: process.env.REDIS_URL
+  });
+  
+  redisClient.on('error', (err) => {
+    console.error('Redis Client Error:', err);
+  });
+  
+  redisClient.on('connect', () => {
+    console.log('Connected to Redis');
+  });
+} else {
+  console.log('Redis not configured - running without Redis caching');
+}
 
 // Test database connections
 const testConnections = async () => {
@@ -71,10 +73,17 @@ const testConnections = async () => {
     await sequelize.authenticate();
     console.log('PostgreSQL connection established successfully.');
     
-    await redisClient.connect();
-    console.log('Redis connection established successfully.');
+    if (redisClient) {
+      try {
+        await redisClient.connect();
+        console.log('Redis connection established successfully.');
+      } catch (redisError) {
+        console.warn('Redis connection failed - continuing without Redis:', redisError.message);
+      }
+    }
   } catch (error) {
-    console.error('Unable to connect to databases:', error);
+    console.error('Unable to connect to PostgreSQL:', error);
+    throw error; // Rethrow PostgreSQL errors as they are critical
   }
 };
 
