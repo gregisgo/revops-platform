@@ -212,12 +212,13 @@ const startServer = async () => {
 async function initializeAndStart() {
   if (process.env.NODE_ENV === 'production') {
     try {
-      logger.info('Running database migration on startup...');
+      logger.info('Attempting database migration on startup...');
       const { runMigrations } = require('./scripts/migrate-simple');
       await runMigrations();
       logger.info('Database migration completed successfully.');
     } catch (error) {
-      logger.error('Migration failed on startup:', error);
+      logger.warn('Migration failed on startup - continuing without migration:', error.message);
+      logger.info('The app will start anyway. You can run migrations manually later.');
       // Continue anyway - the app might still work if tables exist
     }
   }
