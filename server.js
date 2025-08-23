@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const WebSocket = require('ws');
 const http = require('http');
+const path = require('path');
 require('dotenv').config();
 
 const { testConnections } = require('./config/database');
@@ -97,6 +98,9 @@ app.use(cors({
     : ['http://localhost:3000', 'http://localhost:3001'],
   credentials: true,
 }));
+
+// Serve static files from public directory
+app.use(express.static('public'));
 
 // Body parsing middleware
 app.use(express.json({ limit: '10mb' }));
@@ -224,11 +228,20 @@ app.use((err, req, res, next) => {
   });
 });
 
-// 404 handler
-app.use('*', (req, res) => {
+// Serve frontend for any non-API routes
+app.get('*', (req, res, next) => {
+  // Only serve frontend for non-API routes
+  if (req.path.startsWith('/api/')) {
+    return next();
+  }
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// 404 handler for API routes
+app.use('/api/*', (req, res) => {
   res.status(404).json({
     error: true,
-    message: 'Route not found',
+    message: 'API route not found',
     path: req.originalUrl,
   });
 });
