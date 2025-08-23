@@ -119,6 +119,27 @@ app.get('/health', (req, res) => {
   });
 });
 
+// Manual migration endpoint (for production debugging)
+app.get('/migrate', async (req, res) => {
+  try {
+    logger.info('Manual migration triggered via /migrate endpoint');
+    const { runMigrations } = require('./scripts/migrate-simple');
+    await runMigrations();
+    res.status(200).json({
+      success: true,
+      message: 'Database migration completed successfully',
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    logger.error('Manual migration failed:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Migration failed: ' + error.message,
+      timestamp: new Date().toISOString()
+    });
+  }
+});
+
 // API routes
 const API_PREFIX = `/api/${process.env.API_VERSION || 'v1'}`;
 
