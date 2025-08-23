@@ -120,6 +120,7 @@ app.get('/health', (req, res) => {
     uptime: process.uptime(),
     environment: process.env.NODE_ENV,
     version: process.env.npm_package_version || '1.0.0',
+    frontend_enabled: true,
   });
 });
 
