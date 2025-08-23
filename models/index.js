@@ -9,6 +9,12 @@ const Touchpoint = require('./Touchpoint');
 const Attribution = require('./Attribution');
 const FinancialTransaction = require('./FinancialTransaction');
 
+// New CMO-focused models
+const MarketingChannel = require('./MarketingChannel');
+const ChannelSpend = require('./ChannelSpend');
+const RevenueData = require('./RevenueData');
+const MediaMixModel = require('./MediaMixModel');
+
 // Define associations
 
 // Company associations
@@ -133,6 +139,33 @@ FinancialTransaction.belongsTo(Opportunity, {
   as: 'opportunity'
 });
 
+// CMO-focused model associations
+
+// MarketingChannel associations
+MarketingChannel.hasMany(ChannelSpend, {
+  foreignKey: 'channel_id',
+  as: 'spends',
+  onDelete: 'CASCADE'
+});
+
+// ChannelSpend associations
+ChannelSpend.belongsTo(MarketingChannel, {
+  foreignKey: 'channel_id',
+  as: 'channel'
+});
+
+// MediaMixModel associations (stores analysis results)
+MediaMixModel.hasMany(ChannelSpend, {
+  foreignKey: 'model_id',
+  as: 'channelData',
+  onDelete: 'SET NULL'
+});
+MediaMixModel.hasMany(RevenueData, {
+  foreignKey: 'model_id', 
+  as: 'revenueData',
+  onDelete: 'SET NULL'
+});
+
 // Export models
 const models = {
   Company,
@@ -142,6 +175,11 @@ const models = {
   Touchpoint,
   Attribution,
   FinancialTransaction,
+  // CMO-focused models
+  MarketingChannel,
+  ChannelSpend,
+  RevenueData,
+  MediaMixModel,
   sequelize,
 };
 

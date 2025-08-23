@@ -25,6 +25,11 @@ const integrationRoutes = require('./routes/integrations');
 const dataUploadRoutes = require('./routes/dataUpload');
 const analyticsRoutes = require('./routes/analytics');
 
+// CMO-focused routes
+const marketingChannelRoutes = require('./routes/marketingChannels');
+const mediaMixModelingRoutes = require('./routes/mediaMixModeling');
+const cmoDashboardRoutes = require('./routes/cmoDashboard');
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -216,6 +221,11 @@ app.use(`${API_PREFIX}/webhooks`, webhookRoutes);
 app.use(`${API_PREFIX}/integrations`, integrationRoutes);
 app.use(`${API_PREFIX}/data-upload`, dataUploadRoutes);
 app.use(`${API_PREFIX}/analytics`, analyticsRoutes);
+
+// CMO-focused API routes
+app.use(`${API_PREFIX}/marketing-channels`, marketingChannelRoutes);
+app.use(`${API_PREFIX}/mmm`, mediaMixModelingRoutes);
+app.use(`${API_PREFIX}/cmo`, cmoDashboardRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {
