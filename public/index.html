@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Performance Marketing Analytics Platform</title>
-    <meta name="description" content="Comprehensive data analysis tool for performance marketers and CMOs. Attribution modeling and SQL-powered analytics for better marketing decisions.">
+    <title>MMM Analytics Platform - Media Mix Modeling & Incrementality</title>
+    <meta name="description" content="Upload your marketing data and get sophisticated Media Mix Modeling and incrementality analysis. Measure true marketing effectiveness across all channels.">
     
     <!-- Modern Font - Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -413,11 +413,11 @@
     <!-- Header -->
     <header class="site-header">
         <div class="site-nav">
-            <a href="/" class="site-logo">Marketing Analytics Platform</a>
+            <a href="/" class="site-logo">MMM Analytics Platform</a>
             <nav class="nav-menu">
                 <ul class="nav-links">
-                    <li><a href="/" class="active">Analytics</a></li>
-                    <li><a href="/docs">Documentation</a></li>
+                    <li><a href="/" class="active">Upload & Analyze</a></li>
+                    <li><a href="/results">Results</a></li>
                     <li><a href="/support">Support</a></li>
                 </ul>
             </nav>
@@ -428,119 +428,197 @@
     <section class="hero">
         <div class="container">
             <div class="content-module">
-                <h1>Performance Marketing Analytics Platform</h1>
-                <p class="subtitle">Comprehensive data analysis tool for performance marketers and CMOs. Attribution modeling and SQL-powered analytics for better marketing decisions.</p>
+                <h1>MMM Analytics Platform</h1>
+                <p class="subtitle">Upload your marketing data from any platform and get sophisticated Media Mix Modeling and incrementality analysis. Measure true marketing effectiveness across all channels.</p>
                 
                 <!-- Tab Navigation -->
                 <div class="tab-nav">
-                    <button onclick="switchTab('attribution')" id="attribution-tab" class="tab-button active">
-                        Attribution Analysis
+                    <button onclick="switchTab('upload')" id="upload-tab" class="tab-button active">
+                        Data Upload
                     </button>
-                    <button onclick="switchTab('sql')" id="sql-tab" class="tab-button">
-                        SQL Analytics
+                    <button onclick="switchTab('mmm')" id="mmm-tab" class="tab-button">
+                        MMM Analysis
+                    </button>
+                    <button onclick="switchTab('incrementality')" id="incrementality-tab" class="tab-button">
+                        Incrementality
                     </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Attribution Section -->
-    <section id="attribution-section" class="section">
+    <!-- Data Upload Section -->
+    <section id="upload-section" class="section">
         <div class="container">
             <div class="analytics-content">
-                <h2>Marketing Attribution Analysis</h2>
-                <p class="section-subtitle">Analyze your marketing channels using different attribution models</p>
+                <h2>Upload Your Marketing Data</h2>
+                <p class="section-subtitle">Upload CSV files from your marketing platforms to get started with MMM analysis</p>
                 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="attribution-model">Attribution Model</label>
-                        <select id="attribution-model">
-                            <option value="linear">Linear</option>
-                            <option value="first_touch">First Touch</option>
-                            <option value="last_touch">Last Touch</option>
-                            <option value="time_decay">Time Decay</option>
-                            <option value="u_shaped">U-Shaped</option>
-                        </select>
+                <div class="upload-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                    <div class="upload-card" style="background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center;">
+                        <h3 style="color: #0f1419; margin-bottom: 1rem;">📈 Ad Spend Data</h3>
+                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Google Ads, Facebook Ads, LinkedIn, TikTok, etc.</p>
+                        <input type="file" id="spend-upload" accept=".csv" style="display: none;" onchange="handleFileUpload('spend', this)">
+                        <button onclick="document.getElementById('spend-upload').click()" class="cta-button" style="width: 100%; margin-bottom: 1rem;">Upload Spend Data</button>
+                        <div id="spend-status" class="upload-status"></div>
                     </div>
-                    <div class="form-group">
-                        <label for="total-revenue">Total Revenue ($)</label>
-                        <input type="number" id="total-revenue" value="10000">
+                    
+                    <div class="upload-card" style="background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center;">
+                        <h3 style="color: #0f1419; margin-bottom: 1rem;">💰 Revenue Data</h3>
+                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Daily/weekly revenue and conversion data</p>
+                        <input type="file" id="revenue-upload" accept=".csv" style="display: none;" onchange="handleFileUpload('revenue', this)">
+                        <button onclick="document.getElementById('revenue-upload').click()" class="cta-button" style="width: 100%; margin-bottom: 1rem;">Upload Revenue Data</button>
+                        <div id="revenue-status" class="upload-status"></div>
                     </div>
-                    <div>
-                        <button onclick="runAttribution()" class="cta-button">Analyze</button>
+                    
+                    <div class="upload-card" style="background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center;">
+                        <h3 style="color: #0f1419; margin-bottom: 1rem;">🌍 External Factors</h3>
+                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Seasonality, competitors, economic data</p>
+                        <input type="file" id="external-upload" accept=".csv" style="display: none;" onchange="handleFileUpload('external', this)">
+                        <button onclick="document.getElementById('external-upload').click()" class="cta-button cta-secondary" style="width: 100%; margin-bottom: 1rem;">Upload External Data</button>
+                        <div id="external-status" class="upload-status"></div>
+                    </div>
+                </div>
+                
+                <div class="data-requirements" style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 1.5rem; margin: 2rem 0;">
+                    <h4 style="color: #0f1419; margin-bottom: 1rem;">📋 Data Format Requirements</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <div>
+                            <strong>Ad Spend:</strong> date, channel, spend, impressions, clicks
+                        </div>
+                        <div>
+                            <strong>Revenue:</strong> date, revenue, conversions, orders
+                        </div>
+                        <div>
+                            <strong>External:</strong> date, factor_name, value
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="upload-summary" class="hidden" style="background: #dcfce7; border: 1px solid #16a34a; border-radius: 8px; padding: 1.5rem; margin: 2rem 0;">
+                    <h4 style="color: #0f1419; margin-bottom: 1rem;">✅ Data Upload Summary</h4>
+                    <div id="summary-content"></div>
+                    <button onclick="switchTab('mmm')" class="cta-button" style="margin-top: 1rem;">Start MMM Analysis →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MMM Analysis Section -->
+    <section id="mmm-section" class="section section-alt hidden">
+        <div class="container">
+            <div class="content-module">
+                <h2>Media Mix Modeling Analysis</h2>
+                <p class="section-subtitle">Advanced statistical analysis to measure channel effectiveness and optimize budget allocation</p>
+                
+                <div class="mmm-controls" style="background: #f8fafc; border-radius: 12px; padding: 2rem; margin-bottom: 2rem;">
+                    <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr auto;">
+                        <div class="form-group">
+                            <label for="mmm-model">MMM Model Type</label>
+                            <select id="mmm-model">
+                                <option value="adstock">Adstock Model</option>
+                                <option value="saturation">Saturation Curves</option>
+                                <option value="adstock_saturation">Adstock + Saturation</option>
+                                <option value="bayesian">Bayesian MMM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mmm-timeframe">Analysis Period</label>
+                            <select id="mmm-timeframe">
+                                <option value="all">All Available Data</option>
+                                <option value="last_12m">Last 12 Months</option>
+                                <option value="last_6m">Last 6 Months</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mmm-confidence">Confidence Level</label>
+                            <select id="mmm-confidence">
+                                <option value="0.95">95% Confidence</option>
+                                <option value="0.90">90% Confidence</option>
+                                <option value="0.80">80% Confidence</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button onclick="runMMM()" class="cta-button">Run MMM Analysis</button>
+                        </div>
                     </div>
                 </div>
 
-                <div id="attribution-results" class="results-container hidden">
-                    <div class="results-grid">
+                <div id="mmm-results" class="results-container hidden">
+                    <div class="results-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 2rem;">
                         <div>
-                            <h3 class="text-center mb-4">Attribution Results</h3>
-                            <div id="attribution-table" class="results-table">
-                                <!-- Table will be populated by JavaScript -->
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-center mb-4">Channel Performance</h3>
+                            <h3 class="text-center mb-4">Channel Contribution</h3>
                             <div class="results-chart">
-                                <canvas id="attribution-chart" width="400" height="300"></canvas>
+                                <canvas id="mmm-contribution-chart" width="400" height="300"></canvas>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-center mb-4">Saturation Curves</h3>
+                            <div class="results-chart">
+                                <canvas id="mmm-saturation-chart" width="400" height="300"></canvas>
                             </div>
                         </div>
                     </div>
                     
-                    <div class="text-center mt-4">
-                        <button onclick="compareModels()" class="cta-button cta-secondary">Compare All Models</button>
+                    <div style="background: #ffffff; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8f0; margin-bottom: 2rem;">
+                        <h3 class="text-center mb-4">Channel Performance Metrics</h3>
+                        <div id="mmm-metrics-table" class="results-table">
+                            <!-- MMM metrics table will be populated by JavaScript -->
+                        </div>
                     </div>
                     
-                    <div id="model-comparison" class="results-container hidden mt-4">
-                        <!-- Comparison results will be populated by JavaScript -->
+                    <div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 1.5rem;">
+                        <h4 style="color: #0f1419; margin-bottom: 1rem;">💡 MMM Insights & Recommendations</h4>
+                        <div id="mmm-insights">
+                            <!-- AI-generated insights will be populated here -->
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SQL Analysis Section -->
-    <section id="sql-section" class="section section-alt hidden">
+    <!-- Incrementality Section -->
+    <section id="incrementality-section" class="section hidden">
         <div class="container">
-            <div class="content-module">
-                <h2>SQL-Powered Data Analysis</h2>
-                <p class="section-subtitle">Query your marketing data with predefined or custom SQL</p>
+            <div class="analytics-content">
+                <h2>Incrementality Measurement</h2>
+                <p class="section-subtitle">Measure the true incremental impact of your marketing channels</p>
                 
-                <div class="results-grid">
-                    <div style="grid-column: 1 / -1;">
-                        <div class="form-group">
-                            <label for="sql-query">SQL Query</label>
-                            <textarea id="sql-query" rows="8" style="font-family: monospace; font-size: 0.9rem;"
-                                      placeholder="Enter your SQL query here...">SELECT 
-    channel,
-    SUM(spend) as total_spend,
-    SUM(revenue) as total_revenue,
-    ROUND(SUM(revenue) / NULLIF(SUM(spend), 0), 2) as roas
-FROM campaigns 
-GROUP BY channel 
-ORDER BY roas DESC</textarea>
-                        </div>
-                        <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
-                            <button onclick="executeSQLQuery()" class="cta-button">Execute Query</button>
-                            <button onclick="loadPredefinedQuery()" class="cta-button cta-secondary">Load Predefined</button>
-                            <button onclick="loadSchema()" class="cta-button cta-secondary">View Schema</button>
-                        </div>
+                <div class="incrementality-methods" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                    <div class="method-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem;">
+                        <h3 style="color: #0f1419; margin-bottom: 1rem;">🧪 Geo Testing</h3>
+                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Compare test vs. control regions to measure incremental lift</p>
+                        <button onclick="runGeoTest()" class="cta-button" style="width: 100%;">Setup Geo Test</button>
                     </div>
                     
-                    <div>
-                        <h3 class="mb-4">Predefined Queries</h3>
-                        <div id="predefined-queries" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                            <!-- Predefined queries will be loaded by JavaScript -->
-                        </div>
+                    <div class="method-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem;">
+                        <h3 style="color: #0f1419; margin-bottom: 1rem;">📊 Holdout Analysis</h3>
+                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Analyze performance during channel pause periods</p>
+                        <button onclick="runHoldoutAnalysis()" class="cta-button" style="width: 100%;">Analyze Holdouts</button>
                     </div>
                     
-                    <div id="sql-results" class="hidden">
-                        <h3 class="mb-4">Query Results</h3>
-                        <div id="sql-table" class="results-table">
-                            <!-- Results table will be populated by JavaScript -->
+                    <div class="method-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem;">
+                        <h3 style="color: #0f1419; margin-bottom: 1rem;">⏱️ Time-Based Analysis</h3>
+                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Measure lift during spend increases/decreases</p>
+                        <button onclick="runTimeBasedTest()" class="cta-button" style="width: 100%;">Analyze Time Periods</button>
+                    </div>
+                </div>
+                
+                <div id="incrementality-results" class="results-container hidden">
+                    <div class="results-grid" style="margin-bottom: 2rem;">
+                        <div>
+                            <h3 class="text-center mb-4">Incremental Lift by Channel</h3>
+                            <div id="incrementality-table" class="results-table">
+                                <!-- Incrementality results table -->
+                            </div>
                         </div>
-                        <div class="mt-4" style="color: #64748b; font-size: 0.9rem;">
-                            <span id="sql-stats"></span>
+                        <div>
+                            <h3 class="text-center mb-4">Lift Visualization</h3>
+                            <div class="results-chart">
+                                <canvas id="incrementality-chart" width="400" height="300"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>
