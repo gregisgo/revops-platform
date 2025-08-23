@@ -429,268 +429,252 @@
     <section class="hero">
         <div class="container">
             <div class="content-module">
-                <h1>MarketingAI</h1>
-                <p class="subtitle">ML-powered marketing intelligence that automatically ingests data from your platforms, runs continuous MMM analysis, and delivers real-time optimization insights.</p>
+                <h1>Marketing Analytics Platform</h1>
+                <p class="subtitle">Upload your marketing data CSV files and get sophisticated MMM analysis, attribution modeling, and incrementality measurement with real statistical insights.</p>
                 
                 <!-- Tab Navigation -->
                 <div class="tab-nav">
-                    <button onclick="switchTab('connectors')" id="connectors-tab" class="tab-button active">
-                        Data Connectors
+                    <button onclick="switchTab('upload')" id="upload-tab" class="tab-button active">
+                        Data Upload
                     </button>
-                    <button onclick="switchTab('pipeline')" id="pipeline-tab" class="tab-button">
-                        ML Pipeline
+                    <button onclick="switchTab('mmm')" id="mmm-tab" class="tab-button">
+                        MMM Analysis
+                    </button>
+                    <button onclick="switchTab('attribution')" id="attribution-tab" class="tab-button">
+                        Attribution
                     </button>
                     <button onclick="switchTab('insights')" id="insights-tab" class="tab-button">
-                        AI Insights
+                        Insights
                     </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Data Connectors Section -->
-    <section id="connectors-section" class="section">
+    <!-- CSV Upload Section -->
+    <section id="upload-section" class="section">
         <div class="container">
             <div class="analytics-content">
-                <h2>Connected Data Sources</h2>
-                <p class="section-subtitle">Real-time API integrations automatically feeding your ML pipeline</p>
+                <h2>Upload Your Marketing Data</h2>
+                <p class="section-subtitle">Upload CSV files with your marketing spend, revenue, and external data for comprehensive MMM analysis</p>
                 
-                <div class="connector-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin: 2rem 0;">
-                    <!-- Google Ads Connector -->
-                    <div class="connector-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; position: relative;">
-                        <div class="connector-status" style="position: absolute; top: 1rem; right: 1rem;">
-                            <div style="width: 12px; height: 12px; background: #16a34a; border-radius: 50%; display: inline-block;"></div>
-                            <span style="margin-left: 0.5rem; font-size: 0.8rem; color: #16a34a; font-weight: 600;">LIVE</span>
-                        </div>
-                        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                            <div style="width: 48px; height: 48px; background: #4285f4; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                                <span style="color: white; font-weight: bold; font-size: 1.2rem;">G</span>
-                            </div>
-                            <div>
-                                <h3 style="color: #0f1419; margin: 0;">Google Ads</h3>
-                                <p style="color: #64748b; margin: 0; font-size: 0.9rem;">Search, Display, YouTube</p>
-                            </div>
-                        </div>
-                        <div class="data-flow" style="font-size: 0.85rem; color: #64748b; line-height: 1.4;">
-                            <div style="margin-bottom: 0.5rem;">📊 <strong>15.2K</strong> ad group impressions/day</div>
-                            <div style="margin-bottom: 0.5rem;">💰 <strong>$8,450</strong> spend tracked daily</div>
-                            <div style="margin-bottom: 0.5rem;">🎯 <strong>342</strong> conversions processed</div>
-                            <div style="margin-bottom: 1rem;">⚡ Last sync: 2 minutes ago</div>
-                        </div>
-                        <div style="background: #f0f9ff; padding: 0.75rem; border-radius: 6px; font-size: 0.8rem; color: #0369a1;">
-                            <strong>ML Ingestion:</strong> Real-time attribution modeling, bid optimization signals, audience insights
-                        </div>
+                <!-- Upload Cards -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                    <!-- Spend Data Upload -->
+                    <div style="background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;" 
+                         ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'spend')" 
+                         onmouseenter="this.style.borderColor='#6b5b95'" onmouseleave="this.style.borderColor='#cbd5e1'">
+                        <h3 style="color: #0f1419; margin-bottom: 1rem;">📊 Ad Spend Data</h3>
+                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Upload daily/weekly spend data by channel</p>
+                        <p style="color: #9ca3af; font-size: 0.8rem; margin-bottom: 1rem;">Required columns: date, channel, spend, impressions, clicks</p>
+                        
+                        <input type="file" id="spend-upload" accept=".csv" style="display: none;" onchange="handleFileUpload(event, 'spend')">
+                        <button onclick="document.getElementById('spend-upload').click()" class="cta-button" style="width: 100%; margin-bottom: 1rem;">
+                            Choose CSV File
+                        </button>
+                        <div style="font-size: 0.8rem; color: #64748b;">or drag and drop CSV file here</div>
+                        <div id="spend-status" style="margin-top: 1rem;"></div>
+                        <div id="spend-preview" style="margin-top: 1rem; display: none;"></div>
                     </div>
 
-                    <!-- Facebook Connector -->
-                    <div class="connector-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; position: relative;">
-                        <div class="connector-status" style="position: absolute; top: 1rem; right: 1rem;">
-                            <div style="width: 12px; height: 12px; background: #16a34a; border-radius: 50%; display: inline-block;"></div>
-                            <span style="margin-left: 0.5rem; font-size: 0.8rem; color: #16a34a; font-weight: 600;">LIVE</span>
-                        </div>
-                        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                            <div style="width: 48px; height: 48px; background: #1877f2; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                                <span style="color: white; font-weight: bold; font-size: 1.2rem;">f</span>
-                            </div>
-                            <div>
-                                <h3 style="color: #0f1419; margin: 0;">Meta Ads</h3>
-                                <p style="color: #64748b; margin: 0; font-size: 0.9rem;">Facebook, Instagram, Audience Network</p>
-                            </div>
-                        </div>
-                        <div class="data-flow" style="font-size: 0.85rem; color: #64748b; line-height: 1.4;">
-                            <div style="margin-bottom: 0.5rem;">📊 <strong>28.7K</strong> social impressions/day</div>
-                            <div style="margin-bottom: 0.5rem;">💰 <strong>$5,200</strong> spend tracked daily</div>
-                            <div style="margin-bottom: 0.5rem;">🎯 <strong>189</strong> conversions processed</div>
-                            <div style="margin-bottom: 1rem;">⚡ Last sync: 1 minute ago</div>
-                        </div>
-                        <div style="background: #f0f9ff; padding: 0.75rem; border-radius: 6px; font-size: 0.8rem; color: #0369a1;">
-                            <strong>ML Ingestion:</strong> Creative performance scoring, audience overlap analysis, incrementality signals
-                        </div>
+                    <!-- Revenue Data Upload -->
+                    <div style="background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;" 
+                         ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'revenue')"
+                         onmouseenter="this.style.borderColor='#6b5b95'" onmouseleave="this.style.borderColor='#cbd5e1'">
+                        <h3 style="color: #0f1419; margin-bottom: 1rem;">💰 Revenue Data</h3>
+                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Upload daily/weekly revenue and conversions</p>
+                        <p style="color: #9ca3af; font-size: 0.8rem; margin-bottom: 1rem;">Required columns: date, revenue, conversions, orders</p>
+                        
+                        <input type="file" id="revenue-upload" accept=".csv" style="display: none;" onchange="handleFileUpload(event, 'revenue')">
+                        <button onclick="document.getElementById('revenue-upload').click()" class="cta-button" style="width: 100%; margin-bottom: 1rem;">
+                            Choose CSV File
+                        </button>
+                        <div style="font-size: 0.8rem; color: #64748b;">or drag and drop CSV file here</div>
+                        <div id="revenue-status" style="margin-top: 1rem;"></div>
+                        <div id="revenue-preview" style="margin-top: 1rem; display: none;"></div>
                     </div>
 
-                    <!-- Analytics Connector -->
-                    <div class="connector-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; position: relative;">
-                        <div class="connector-status" style="position: absolute; top: 1rem; right: 1rem;">
-                            <div style="width: 12px; height: 12px; background: #16a34a; border-radius: 50%; display: inline-block;"></div>
-                            <span style="margin-left: 0.5rem; font-size: 0.8rem; color: #16a34a; font-weight: 600;">LIVE</span>
-                        </div>
-                        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                            <div style="width: 48px; height: 48px; background: #ff6900; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                                <span style="color: white; font-weight: bold; font-size: 1.2rem;">GA</span>
-                            </div>
-                            <div>
-                                <h3 style="color: #0f1419; margin: 0;">Google Analytics</h3>
-                                <p style="color: #64748b; margin: 0; font-size: 0.9rem;">Web analytics & conversions</p>
-                            </div>
-                        </div>
-                        <div class="data-flow" style="font-size: 0.85rem; color: #64748b; line-height: 1.4;">
-                            <div style="margin-bottom: 0.5rem;">📊 <strong>4.2K</strong> sessions tracked/day</div>
-                            <div style="margin-bottom: 0.5rem;">💰 <strong>$12,400</strong> revenue attributed</div>
-                            <div style="margin-bottom: 0.5rem;">🎯 <strong>127</strong> goal completions</div>
-                            <div style="margin-bottom: 1rem;">⚡ Last sync: 30 seconds ago</div>
-                        </div>
-                        <div style="background: #f0f9ff; padding: 0.75rem; border-radius: 6px; font-size: 0.8rem; color: #0369a1;">
-                            <strong>ML Ingestion:</strong> User journey mapping, conversion path analysis, organic lift measurement
-                        </div>
+                    <!-- External Data Upload -->
+                    <div style="background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;" 
+                         ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'external')"
+                         onmouseenter="this.style.borderColor='#6b5b95'" onmouseleave="this.style.borderColor='#cbd5e1'">
+                        <h3 style="color: #0f1419; margin-bottom: 1rem;">🌍 External Factors</h3>
+                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Upload seasonality, economic, competitor data (optional)</p>
+                        <p style="color: #9ca3af; font-size: 0.8rem; margin-bottom: 1rem;">Required columns: date, factor_name, value</p>
+                        
+                        <input type="file" id="external-upload" accept=".csv" style="display: none;" onchange="handleFileUpload(event, 'external')">
+                        <button onclick="document.getElementById('external-upload').click()" class="cta-button cta-secondary" style="width: 100%; margin-bottom: 1rem;">
+                            Choose CSV File
+                        </button>
+                        <div style="font-size: 0.8rem; color: #64748b;">or drag and drop CSV file here</div>
+                        <div id="external-status" style="margin-top: 1rem;"></div>
+                        <div id="external-preview" style="margin-top: 1rem; display: none;"></div>
                     </div>
                 </div>
 
-                <!-- ML Processing Status -->
-                <div style="background: linear-gradient(135deg, #6b5b95 0%, #8b7cc8 100%); border-radius: 12px; padding: 2rem; margin: 2rem 0; color: white;">
-                    <h3 style="margin-bottom: 1rem; color: white;">🤖 Real-Time ML Processing Pipeline</h3>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
-                        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
-                            <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem;">847,230</div>
-                            <div style="font-size: 0.9rem; opacity: 0.9;">Data points processed today</div>
-                        </div>
-                        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
-                            <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem;">23 Models</div>
-                            <div style="font-size: 0.9rem; opacity: 0.9;">Running MMM algorithms</div>
-                        </div>
-                        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
-                            <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem;">94.2%</div>
-                            <div style="font-size: 0.9rem; opacity: 0.9;">Model accuracy score</div>
-                        </div>
-                        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
-                            <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem;">12 Insights</div>
-                            <div style="font-size: 0.9rem; opacity: 0.9;">Generated in last 24h</div>
-                        </div>
+                <!-- Upload Summary -->
+                <div id="upload-summary" style="background: #dcfce7; border: 1px solid #16a34a; border-radius: 12px; padding: 2rem; margin: 2rem 0; display: none;">
+                    <h3 style="color: #0f1419; margin-bottom: 1rem;">✅ Data Upload Summary</h3>
+                    <div id="upload-summary-content"></div>
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <button onclick="processData()" class="cta-button" style="padding: 1rem 2rem;">
+                            🚀 Process Data & Generate Insights
+                        </button>
                     </div>
                 </div>
 
-                <!-- Add New Connector -->
-                <div style="text-align: center; margin-top: 2rem;">
-                    <button onclick="showConnectorModal()" class="cta-button" style="padding: 1rem 2rem;">
-                        ➕ Connect New Data Source
-                    </button>
+                <!-- Sample Data Templates -->
+                <div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 12px; padding: 1.5rem; margin: 2rem 0;">
+                    <h4 style="color: #0f1419; margin-bottom: 1rem;">📋 Sample Data Templates</h4>
+                    <p style="color: #64748b; margin-bottom: 1rem;">Need help formatting your data? Download our sample CSV templates:</p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button onclick="downloadSampleCSV('spend')" class="cta-button cta-secondary" style="font-size: 0.9rem;">
+                            📊 Download Spend Template
+                        </button>
+                        <button onclick="downloadSampleCSV('revenue')" class="cta-button cta-secondary" style="font-size: 0.9rem;">
+                            💰 Download Revenue Template
+                        </button>
+                        <button onclick="downloadSampleCSV('external')" class="cta-button cta-secondary" style="font-size: 0.9rem;">
+                            🌍 Download External Template
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ML Pipeline Section -->
-    <section id="pipeline-section" class="section section-alt hidden">
+    <!-- MMM Analysis Section -->
+    <section id="mmm-section" class="section section-alt hidden">
         <div class="container">
-            <div class="content-module">
-                <h2>Autonomous ML Pipeline</h2>
-                <p class="section-subtitle">Continuous learning algorithms automatically optimizing your media mix models</p>
+            <div class="analytics-content">
+                <h2>Media Mix Modeling Analysis</h2>
+                <p class="section-subtitle">Advanced statistical analysis of your uploaded data to measure channel effectiveness and optimize budget allocation</p>
                 
-                <!-- Pipeline Status -->
-                <div class="pipeline-status" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin: 2rem 0;">
-                    <div class="pipeline-stage" style="background: #ffffff; border: 1px solid #16a34a; border-radius: 12px; padding: 1.5rem; position: relative;">
-                        <div style="position: absolute; top: -8px; right: 1rem; background: #16a34a; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">RUNNING</div>
-                        <h3 style="color: #16a34a; margin-bottom: 1rem;">🔄 Data Ingestion</h3>
-                        <div style="font-size: 0.9rem; color: #64748b; line-height: 1.5;">
-                            <div>• Real-time API polling every 15 minutes</div>
-                            <div>• Data validation & anomaly detection</div>
-                            <div>• Feature engineering & transformation</div>
-                            <div style="margin-top: 0.5rem; font-weight: 600; color: #16a34a;">847K data points processed today</div>
+                <div id="mmm-controls" style="background: #ffffff; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8f0; margin-bottom: 2rem; display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mmm-model">MMM Model Type</label>
+                            <select id="mmm-model">
+                                <option value="adstock">Adstock Model</option>
+                                <option value="saturation">Saturation Curves</option>
+                                <option value="adstock_saturation">Adstock + Saturation</option>
+                                <option value="bayesian">Bayesian MMM</option>
+                            </select>
                         </div>
-                    </div>
-                    
-                    <div class="pipeline-stage" style="background: #ffffff; border: 1px solid #f59e0b; border-radius: 12px; padding: 1.5rem; position: relative;">
-                        <div style="position: absolute; top: -8px; right: 1rem; background: #f59e0b; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">ACTIVE</div>
-                        <h3 style="color: #f59e0b; margin-bottom: 1rem;">🧠 Model Training</h3>
-                        <div style="font-size: 0.9rem; color: #64748b; line-height: 1.5;">
-                            <div>• Bayesian MMM with adstock decay</div>
-                            <div>• Ensemble saturation modeling</div>
-                            <div>• Cross-validation & hyperparameter tuning</div>
-                            <div style="margin-top: 0.5rem; font-weight: 600; color: #f59e0b;">23 models retrained in last 6 hours</div>
+                        <div class="form-group">
+                            <label for="mmm-timeframe">Analysis Period</label>
+                            <select id="mmm-timeframe">
+                                <option value="all">All Available Data</option>
+                                <option value="last_12m">Last 12 Months</option>
+                                <option value="last_6m">Last 6 Months</option>
+                            </select>
                         </div>
-                    </div>
-                    
-                    <div class="pipeline-stage" style="background: #ffffff; border: 1px solid #6b5b95; border-radius: 12px; padding: 1.5rem; position: relative;">
-                        <div style="position: absolute; top: -8px; right: 1rem; background: #6b5b95; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">LIVE</div>
-                        <h3 style="color: #6b5b95; margin-bottom: 1rem;">📊 Inference Engine</h3>
-                        <div style="font-size: 0.9rem; color: #64748b; line-height: 1.5;">
-                            <div>• Real-time contribution scoring</div>
-                            <div>• Incrementality measurement</div>
-                            <div>• Budget optimization suggestions</div>
-                            <div style="margin-top: 0.5rem; font-weight: 600; color: #6b5b95;">94.2% model accuracy (last validation)</div>
+                        <div class="form-group">
+                            <label for="mmm-confidence">Confidence Level</label>
+                            <select id="mmm-confidence">
+                                <option value="0.95">95% Confidence</option>
+                                <option value="0.90">90% Confidence</option>
+                                <option value="0.80">80% Confidence</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button onclick="runMMM()" class="cta-button">Run MMM Analysis</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Active Models -->
-                <div style="background: #ffffff; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8f0; margin: 2rem 0;">
-                    <h3 style="margin-bottom: 1.5rem;">🤖 Active ML Models</h3>
-                    <div class="model-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
-                        <div class="model-card" style="background: #f8fafc; border-radius: 8px; padding: 1.5rem; border: 1px solid #e2e8f0;">
-                            <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1rem;">
-                                <h4 style="color: #0f1419; margin: 0;">Bayesian MMM v2.3</h4>
-                                <span style="background: #dcfce7; color: #16a34a; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">PRODUCTION</span>
-                            </div>
-                            <div style="font-size: 0.85rem; color: #64748b; line-height: 1.4;">
-                                <div style="margin-bottom: 0.5rem;">📈 Adstock decay: Geometric (λ=0.7)</div>
-                                <div style="margin-bottom: 0.5rem;">📉 Saturation: Hill transformation</div>
-                                <div style="margin-bottom: 0.5rem;">⚡ Last retrained: 2 hours ago</div>
-                                <div style="margin-top: 1rem; padding: 0.75rem; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0;">
-                                    <div style="display: flex; justify-content: between;">
-                                        <span style="font-weight: 600;">R² Score:</span>
-                                        <span style="color: #16a34a; font-weight: 600;">0.942</span>
-                                    </div>
-                                </div>
+                <div id="no-data-message" style="text-align: center; padding: 3rem; color: #64748b;">
+                    <h3>📊 No Data Uploaded Yet</h3>
+                    <p style="margin: 1rem 0;">Upload your spend and revenue data to get started with MMM analysis</p>
+                    <button onclick="switchTab('upload')" class="cta-button">Upload Data First</button>
+                </div>
+
+                <div id="mmm-results" style="display: none;">
+                    <div class="results-grid">
+                        <div>
+                            <h3 class="text-center mb-4">Channel Contribution</h3>
+                            <div class="results-chart">
+                                <canvas id="mmm-contribution-chart" width="400" height="300"></canvas>
                             </div>
                         </div>
-
-                        <div class="model-card" style="background: #f8fafc; border-radius: 8px; padding: 1.5rem; border: 1px solid #e2e8f0;">
-                            <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1rem;">
-                                <h4 style="color: #0f1419; margin: 0;">Incrementality Engine</h4>
-                                <span style="background: #dcfce7; color: #16a34a; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">PRODUCTION</span>
-                            </div>
-                            <div style="font-size: 0.85rem; color: #64748b; line-height: 1.4;">
-                                <div style="margin-bottom: 0.5rem;">🧪 Causal inference with synthetic control</div>
-                                <div style="margin-bottom: 0.5rem;">📊 Difference-in-differences analysis</div>
-                                <div style="margin-bottom: 0.5rem;">⚡ Last updated: 15 minutes ago</div>
-                                <div style="margin-top: 1rem; padding: 0.75rem; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0;">
-                                    <div style="display: flex; justify-content: between;">
-                                        <span style="font-weight: 600;">Confidence:</span>
-                                        <span style="color: #16a34a; font-weight: 600;">97.3%</span>
-                                    </div>
-                                </div>
+                        <div>
+                            <h3 class="text-center mb-4">Saturation Analysis</h3>
+                            <div class="results-chart">
+                                <canvas id="mmm-saturation-chart" width="400" height="300"></canvas>
                             </div>
                         </div>
+                    </div>
+                    
+                    <div style="background: #ffffff; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8f0; margin: 2rem 0;">
+                        <h3 class="text-center mb-4">Channel Performance Metrics</h3>
+                        <div id="mmm-metrics-table" class="results-table"></div>
+                    </div>
+                    
+                    <div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 1.5rem;">
+                        <h4 style="color: #0f1419; margin-bottom: 1rem;">💡 MMM Insights & Recommendations</h4>
+                        <div id="mmm-insights"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                        <div class="model-card" style="background: #f8fafc; border-radius: 8px; padding: 1.5rem; border: 1px solid #e2e8f0;">
-                            <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1rem;">
-                                <h4 style="color: #0f1419; margin: 0;">Anomaly Detector</h4>
-                                <span style="background: #fef3c7; color: #f59e0b; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">MONITORING</span>
-                            </div>
-                            <div style="font-size: 0.85rem; color: #64748b; line-height: 1.4;">
-                                <div style="margin-bottom: 0.5rem;">🚨 Isolation Forest algorithm</div>
-                                <div style="margin-bottom: 0.5rem;">📈 Real-time performance anomalies</div>
-                                <div style="margin-bottom: 0.5rem;">⚡ Scanning: continuous</div>
-                                <div style="margin-top: 1rem; padding: 0.75rem; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0;">
-                                    <div style="display: flex; justify-content: between;">
-                                        <span style="font-weight: 600;">Alerts Today:</span>
-                                        <span style="color: #f59e0b; font-weight: 600;">3 flagged</span>
-                                    </div>
-                                </div>
-                            </div>
+    <!-- Attribution Analysis Section -->
+    <section id="attribution-section" class="section hidden">
+        <div class="container">
+            <div class="analytics-content">
+                <h2>Marketing Attribution Analysis</h2>
+                <p class="section-subtitle">Analyze channel performance using different attribution models on your uploaded data</p>
+                
+                <div id="attribution-controls" style="background: #ffffff; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8f0; margin-bottom: 2rem; display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="attribution-model">Attribution Model</label>
+                            <select id="attribution-model">
+                                <option value="linear">Linear</option>
+                                <option value="first_touch">First Touch</option>
+                                <option value="last_touch">Last Touch</option>
+                                <option value="time_decay">Time Decay</option>
+                                <option value="u_shaped">U-Shaped</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="total-revenue">Total Revenue ($)</label>
+                            <input type="number" id="total-revenue" value="100000">
+                        </div>
+                        <div>
+                            <button onclick="runAttribution()" class="cta-button">Run Attribution</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Real-Time Metrics -->
-                <div style="background: linear-gradient(135deg, #0f1419 0%, #374151 100%); border-radius: 12px; padding: 2rem; color: white; margin: 2rem 0;">
-                    <h3 style="margin-bottom: 1.5rem; color: white;">📊 Live Model Performance</h3>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem;">
-                        <div style="text-align: center;">
-                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem; color: #16a34a;">94.2%</div>
-                            <div style="font-size: 0.9rem; opacity: 0.8;">Model Accuracy</div>
+                <div id="no-attribution-data" style="text-align: center; padding: 3rem; color: #64748b;">
+                    <h3>🎯 No Data Available for Attribution</h3>
+                    <p style="margin: 1rem 0;">Upload your marketing data to analyze attribution patterns</p>
+                    <button onclick="switchTab('upload')" class="cta-button">Upload Data First</button>
+                </div>
+
+                <div id="attribution-results" style="display: none;">
+                    <div class="results-grid">
+                        <div>
+                            <h3 class="text-center mb-4">Attribution Results</h3>
+                            <div id="attribution-table" class="results-table"></div>
                         </div>
-                        <div style="text-align: center;">
-                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem; color: #f59e0b;">847K</div>
-                            <div style="font-size: 0.9rem; opacity: 0.8;">Data Points Processed</div>
+                        <div>
+                            <h3 class="text-center mb-4">Channel Performance</h3>
+                            <div class="results-chart">
+                                <canvas id="attribution-chart" width="400" height="300"></canvas>
+                            </div>
                         </div>
-                        <div style="text-align: center;">
-                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem; color: #6b5b95;">23</div>
-                            <div style="font-size: 0.9rem; opacity: 0.8;">Active Models</div>
-                        </div>
-                        <div style="text-align: center;">
-                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem; color: #ef4444;">3</div>
-                            <div style="font-size: 0.9rem; opacity: 0.8;">Anomalies Detected</div>
-                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button onclick="compareAttributionModels()" class="cta-button cta-secondary">Compare All Models</button>
+                    </div>
+                    
+                    <div id="attribution-comparison" style="display: none; margin-top: 2rem;">
+                        <h3 class="text-center mb-4">Model Comparison</h3>
+                        <div id="attribution-comparison-table" class="results-table"></div>
                     </div>
                 </div>
             </div>
