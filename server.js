@@ -220,11 +220,14 @@ function calculateAdstockEffects(spendData) {
 
 function calculateFirstTouchAttribution(spendData, revenueData) {
   const channels = {};
-  const totalRevenue = revenueData.reduce((sum, row) => sum + parseFloat(row.revenue || row.Revenue || 0), 0);
+  const totalRevenue = revenueData.reduce((sum, row) => {
+    const revenue = parseFloat(row.revenue || row.Revenue || 0);
+    return sum + (isNaN(revenue) ? 0 : revenue);
+  }, 0);
   
   if (spendData.length > 0) {
     const firstChannel = spendData[0].channel || spendData[0].Channel || 'Unknown';
-    channels[firstChannel] = totalRevenue;
+    channels[firstChannel] = totalRevenue || 0;
   }
   
   return channels;
@@ -232,11 +235,14 @@ function calculateFirstTouchAttribution(spendData, revenueData) {
 
 function calculateLastTouchAttribution(spendData, revenueData) {
   const channels = {};
-  const totalRevenue = revenueData.reduce((sum, row) => sum + parseFloat(row.revenue || row.Revenue || 0), 0);
+  const totalRevenue = revenueData.reduce((sum, row) => {
+    const revenue = parseFloat(row.revenue || row.Revenue || 0);
+    return sum + (isNaN(revenue) ? 0 : revenue);
+  }, 0);
   
   if (spendData.length > 0) {
     const lastChannel = spendData[spendData.length - 1].channel || spendData[spendData.length - 1].Channel || 'Unknown';
-    channels[lastChannel] = totalRevenue;
+    channels[lastChannel] = totalRevenue || 0;
   }
   
   return channels;
@@ -244,13 +250,17 @@ function calculateLastTouchAttribution(spendData, revenueData) {
 
 function calculateLinearAttribution(spendData, revenueData) {
   const channels = {};
-  const totalRevenue = revenueData.reduce((sum, row) => sum + parseFloat(row.revenue || row.Revenue || 0), 0);
-  const revenuePerChannel = totalRevenue / spendData.length;
+  const totalRevenue = revenueData.reduce((sum, row) => {
+    const revenue = parseFloat(row.revenue || row.Revenue || 0);
+    return sum + (isNaN(revenue) ? 0 : revenue);
+  }, 0);
+  
+  const revenuePerChannel = spendData.length > 0 ? totalRevenue / spendData.length : 0;
   
   spendData.forEach(row => {
     const channel = row.channel || row.Channel || 'Unknown';
     if (!channels[channel]) channels[channel] = 0;
-    channels[channel] += revenuePerChannel;
+    channels[channel] += revenuePerChannel || 0;
   });
   
   return channels;
@@ -258,7 +268,12 @@ function calculateLinearAttribution(spendData, revenueData) {
 
 function calculateTimeDecayAttribution(spendData, revenueData) {
   const channels = {};
-  const totalRevenue = revenueData.reduce((sum, row) => sum + parseFloat(row.revenue || row.Revenue || 0), 0);
+  const totalRevenue = revenueData.reduce((sum, row) => {
+    const revenue = parseFloat(row.revenue || row.Revenue || 0);
+    return sum + (isNaN(revenue) ? 0 : revenue);
+  }, 0);
+  
+  if (spendData.length === 0) return channels;
   
   let totalWeight = 0;
   const weights = spendData.map((_, index) => {
@@ -270,7 +285,8 @@ function calculateTimeDecayAttribution(spendData, revenueData) {
   spendData.forEach((row, index) => {
     const channel = row.channel || row.Channel || 'Unknown';
     if (!channels[channel]) channels[channel] = 0;
-    channels[channel] += (weights[index] / totalWeight) * totalRevenue;
+    const attributedRevenue = totalWeight > 0 ? (weights[index] / totalWeight) * totalRevenue : 0;
+    channels[channel] += attributedRevenue || 0;
   });
   
   return channels;

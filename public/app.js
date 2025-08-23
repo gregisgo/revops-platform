@@ -197,6 +197,12 @@ async function runAnalysis() {
         return;
     }
     
+    if (!uploadedData.spend.data || !uploadedData.revenue.data || 
+        uploadedData.spend.data.length === 0 || uploadedData.revenue.data.length === 0) {
+        showNotification('Uploaded data appears to be empty. Please check your CSV files.', 'error');
+        return;
+    }
+    
     analysisState.isProcessing = true;
     updateAnalysisProgress(0, 'Initializing analysis...');
     
@@ -222,6 +228,7 @@ async function runAnalysis() {
         
         showNotification('Analysis completed successfully!', 'success');
     } catch (error) {
+        console.error('Analysis error details:', error);
         showNotification(`Analysis failed: ${error.message}`, 'error');
     } finally {
         analysisState.isProcessing = false;
@@ -552,7 +559,10 @@ function generateAttributionResultsHTML() {
                     <div style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem;">
                         <div style="font-weight: 600; color: #e2e8f0; margin-bottom: 0.5rem;">${model.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}</div>
                         <div style="color: #94a3b8; font-size: 0.9rem;">
-                            ${Object.entries(data).map(([channel, value]) => `${channel}: $${value.toLocaleString()}`).join(' • ')}
+                            ${Object.entries(data).map(([channel, value]) => {
+                                const safeValue = (value && typeof value === 'number') ? value : 0;
+                                return `${channel}: $${safeValue.toLocaleString()}`;
+                            }).join(' • ')}
                         </div>
                     </div>
                 `).join('')}
@@ -566,16 +576,20 @@ function generateIncrementalityResultsHTML() {
     
     const { incrementalRevenue, trueROAS } = processedResults.incrementality;
     
+    // Safe number formatting
+    const safeIncrementalRevenue = (incrementalRevenue && typeof incrementalRevenue === 'number') ? incrementalRevenue : 0;
+    const safeTrueROAS = (trueROAS && typeof trueROAS === 'number') ? trueROAS : 0;
+    
     return `
         <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 2rem;">
             <h3 style="color: #e2e8f0; margin: 0 0 1.5rem 0; font-size: 1.25rem;">Incrementality Analysis</h3>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
                 <div style="text-align: center;">
-                    <div style="font-size: 2rem; font-weight: 700; color: #10b981;">$${incrementalRevenue.toLocaleString()}</div>
+                    <div style="font-size: 2rem; font-weight: 700; color: #10b981;">$${safeIncrementalRevenue.toLocaleString()}</div>
                     <div style="color: #94a3b8;">Incremental Revenue</div>
                 </div>
                 <div style="text-align: center;">
-                    <div style="font-size: 2rem; font-weight: 700; color: #3b82f6;">${trueROAS}x</div>
+                    <div style="font-size: 2rem; font-weight: 700; color: #3b82f6;">${safeTrueROAS}x</div>
                     <div style="color: #94a3b8;">True ROAS</div>
                 </div>
             </div>
