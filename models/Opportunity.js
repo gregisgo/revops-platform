@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+const { DataTypes, Op } = require('sequelize');
 const { sequelize } = require('../config/database');
 
 const Opportunity = sequelize.define('Opportunity', {
@@ -237,7 +237,7 @@ Opportunity.findOpen = function() {
   return this.findAll({
     where: {
       stage: {
-        [sequelize.Op.notIn]: ['closed_won', 'closed_lost'],
+        [Op.notIn]: ['closed_won', 'closed_lost'],
       },
     },
   });
@@ -251,7 +251,7 @@ Opportunity.calculatePipelineValue = function() {
   return this.sum('amount', {
     where: {
       stage: {
-        [sequelize.Op.notIn]: ['closed_won', 'closed_lost'],
+        [Op.notIn]: ['closed_won', 'closed_lost'],
       },
     },
   });

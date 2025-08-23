@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+const { DataTypes, Op } = require('sequelize');
 const { sequelize } = require('../config/database');
 
 const Attribution = sequelize.define('Attribution', {
@@ -226,7 +226,7 @@ Attribution.findByCampaign = function(campaignId, model = null, dateRange = null
   
   if (dateRange) {
     whereClause.conversion_timestamp = {
-      [sequelize.Op.between]: [dateRange.start, dateRange.end],
+      [Op.between]: [dateRange.start, dateRange.end],
     };
   }
   
@@ -241,7 +241,7 @@ Attribution.getChannelPerformance = function(model = 'linear', dateRange = null)
   
   if (dateRange) {
     whereClause.conversion_timestamp = {
-      [sequelize.Op.between]: [dateRange.start, dateRange.end],
+      [Op.between]: [dateRange.start, dateRange.end],
     };
   }
   

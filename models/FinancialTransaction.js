@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+const { DataTypes, Op } = require('sequelize');
 const { sequelize } = require('../config/database');
 
 const FinancialTransaction = sequelize.define('FinancialTransaction', {
@@ -244,7 +244,7 @@ FinancialTransaction.findByCompany = function(companyId, dateRange = null) {
   
   if (dateRange) {
     whereClause.transaction_date = {
-      [sequelize.Op.between]: [dateRange.start, dateRange.end],
+      [Op.between]: [dateRange.start, dateRange.end],
     };
   }
   
@@ -259,7 +259,7 @@ FinancialTransaction.calculateRevenue = function(dateRange = null, type = 'reven
   
   if (dateRange) {
     whereClause.transaction_date = {
-      [sequelize.Op.between]: [dateRange.start, dateRange.end],
+      [Op.between]: [dateRange.start, dateRange.end],
     };
   }
   
@@ -271,7 +271,7 @@ FinancialTransaction.getRevenueByCategory = function(dateRange = null) {
   
   if (dateRange) {
     whereClause.transaction_date = {
-      [sequelize.Op.between]: [dateRange.start, dateRange.end],
+      [Op.between]: [dateRange.start, dateRange.end],
     };
   }
   
@@ -292,10 +292,10 @@ FinancialTransaction.findOverdue = function() {
   return this.findAll({
     where: {
       due_date: {
-        [sequelize.Op.lt]: new Date(),
+        [Op.lt]: new Date(),
       },
       status: {
-        [sequelize.Op.notIn]: ['paid', 'cancelled', 'refunded'],
+        [Op.notIn]: ['paid', 'cancelled', 'refunded'],
       },
     },
     order: [['due_date', 'ASC']],

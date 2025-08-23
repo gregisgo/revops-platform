@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+const { DataTypes, Op } = require('sequelize');
 const { sequelize } = require('../config/database');
 
 const Touchpoint = sequelize.define('Touchpoint', {
@@ -257,7 +257,7 @@ Touchpoint.findByCampaign = function(campaignId, dateRange = null) {
   
   if (dateRange) {
     whereClause.timestamp = {
-      [sequelize.Op.between]: [dateRange.start, dateRange.end],
+      [Op.between]: [dateRange.start, dateRange.end],
     };
   }
   
@@ -270,13 +270,13 @@ Touchpoint.findByCampaign = function(campaignId, dateRange = null) {
 Touchpoint.findConversions = function(dateRange = null) {
   const whereClause = {
     type: {
-      [sequelize.Op.in]: ['form_submission', 'demo_request', 'trial_signup', 'contract_signed'],
+      [Op.in]: ['form_submission', 'demo_request', 'trial_signup', 'contract_signed'],
     },
   };
   
   if (dateRange) {
     whereClause.timestamp = {
-      [sequelize.Op.between]: [dateRange.start, dateRange.end],
+      [Op.between]: [dateRange.start, dateRange.end],
     };
   }
   

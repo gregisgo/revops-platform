@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+const { DataTypes, Op } = require('sequelize');
 const { sequelize } = require('../config/database');
 
 const Campaign = sequelize.define('Campaign', {
@@ -146,7 +146,7 @@ const Campaign = sequelize.define('Campaign', {
       fields: ['platform_campaign_id'],
       where: {
         platform_campaign_id: {
-          [sequelize.Op.ne]: null,
+          [Op.ne]: null,
         },
       },
     },
