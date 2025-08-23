@@ -208,7 +208,25 @@ const startServer = async () => {
   }
 };
 
+// Auto-run migration on startup (for production deployment)
+async function initializeAndStart() {
+  if (process.env.NODE_ENV === 'production') {
+    try {
+      logger.info('Running database migration on startup...');
+      const { runMigrations } = require('./scripts/migrate-simple');
+      await runMigrations();
+      logger.info('Database migration completed successfully.');
+    } catch (error) {
+      logger.error('Migration failed on startup:', error);
+      // Continue anyway - the app might still work if tables exist
+    }
+  }
+  
+  // Start the server
+  await startServer();
+}
+
 // Initialize server
-startServer();
+initializeAndStart();
 
 module.exports = app;
