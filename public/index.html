@@ -4,39 +4,457 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Performance Marketing Analytics Platform</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Comprehensive data analysis tool for performance marketers and CMOs. Attribution modeling and SQL-powered analytics for better marketing decisions.">
+    
+    <!-- Modern Font - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #0f1419;
+            background: #ffffff;
+            font-weight: 400;
+            font-feature-settings: 'cv11', 'ss01';
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        .site-header {
+            background: rgba(255, 255, 255, 0.95);
+            color: #0f1419;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid #e2e8f0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .site-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .site-logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: #0f1419;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-links a {
+            color: #0f1419;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            letter-spacing: -0.025em;
+        }
+        
+        .nav-links a:hover {
+            color: #1a1a1a;
+        }
+        
+        .nav-links a.active {
+            color: #0f1419;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #6b5b95;
+            border-radius: 1px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: #f7eed5;
+            background-image: repeating-radial-gradient( circle at 0 0, transparent 0, #f7eed5 80px ), repeating-linear-gradient( #d6d3ee25, #d6d3ee );
+            color: #0f1419;
+            padding: 60px 0 50px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .content-module {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 3rem 4rem;
+            margin: 0 auto;
+            max-width: 1100px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin: 2rem auto 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+            max-width: 900px;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            line-height: 1.6;
+            font-weight: 400;
+            color: #1a1a1a;
+        }
+        
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            background: #6b5b95;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: 2px solid #6b5b95;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background: #5a4a7c;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(107, 91, 149, 0.3);
+        }
+        
+        .cta-secondary {
+            background: transparent;
+            border: 2px solid #374151;
+            color: #1a1a1a;
+            margin-left: 1rem;
+        }
+        
+        .cta-secondary:hover {
+            background: #374151;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(55, 65, 81, 0.3);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-alt {
+            background-color: #f7eed5;
+            background-image: repeating-radial-gradient( circle at 100% 100%, transparent 0, #f7eed5 80px ), repeating-linear-gradient( #d6d3ee30, #d6d3ee );
+            border-top: 1px solid #e8e2d4;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #0f1419;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.2;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #1a1a1a;
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        /* Analytics Content */
+        .analytics-content {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+        
+        .tab-button {
+            background: transparent;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            background: #6b5b95;
+            color: #ffffff;
+            border-color: #6b5b95;
+        }
+        
+        .tab-button:hover:not(.active) {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #0f1419;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            background: #ffffff;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6b5b95;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+        }
+        
+        /* Results Styles */
+        .results-container {
+            margin-top: 2rem;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .results-table {
+            overflow-x: auto;
+        }
+        
+        .results-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        
+        .results-table th,
+        .results-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .results-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        
+        .results-table td {
+            color: #1f2937;
+        }
+        
+        .results-chart {
+            background: #ffffff;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* Utility Classes */
+        .hidden { display: none; }
+        .text-center { text-align: center; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mt-4 { margin-top: 1rem; }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                margin-top: 70px;
+                padding: 50px 0 40px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+                line-height: 1.3;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .content-module {
+                padding: 2rem;
+                max-width: 95%;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-nav {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .section {
+                padding: 35px 0;
+            }
+        }
+    </style>
 </head>
-<body class="bg-gray-50">
-    <div class="min-h-screen">
-        <!-- Header -->
-        <header class="bg-white shadow-sm border-b">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center py-4">
-                    <h1 class="text-2xl font-bold text-gray-900">Performance Marketing Analytics</h1>
-                    <div class="flex space-x-4">
-                        <button onclick="switchTab('attribution')" id="attribution-tab" 
-                                class="px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg">
-                            Attribution
-                        </button>
-                        <button onclick="switchTab('sql')" id="sql-tab" 
-                                class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-blue-600 rounded-lg">
-                            SQL Analysis
-                        </button>
-                    </div>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="site-nav">
+            <a href="/" class="site-logo">Marketing Analytics Platform</a>
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="/" class="active">Analytics</a></li>
+                    <li><a href="/docs">Documentation</a></li>
+                    <li><a href="/support">Support</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="content-module">
+                <h1>Performance Marketing Analytics Platform</h1>
+                <p class="subtitle">Comprehensive data analysis tool for performance marketers and CMOs. Attribution modeling and SQL-powered analytics for better marketing decisions.</p>
+                
+                <!-- Tab Navigation -->
+                <div class="tab-nav">
+                    <button onclick="switchTab('attribution')" id="attribution-tab" class="tab-button active">
+                        Attribution Analysis
+                    </button>
+                    <button onclick="switchTab('sql')" id="sql-tab" class="tab-button">
+                        SQL Analytics
+                    </button>
                 </div>
             </div>
-        </header>
+        </div>
+    </section>
 
-        <!-- Attribution Section -->
-        <div id="attribution-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
-                <h2 class="text-xl font-semibold mb-4">Marketing Attribution Analysis</h2>
+    <!-- Attribution Section -->
+    <section id="attribution-section" class="section">
+        <div class="container">
+            <div class="analytics-content">
+                <h2>Marketing Attribution Analysis</h2>
+                <p class="section-subtitle">Analyze your marketing channels using different attribution models</p>
                 
-                <div class="flex flex-wrap gap-4 mb-6">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Attribution Model</label>
-                        <select id="attribution-model" class="border border-gray-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="attribution-model">Attribution Model</label>
+                        <select id="attribution-model">
                             <option value="linear">Linear</option>
                             <option value="first_touch">First Touch</option>
                             <option value="last_touch">Last Touch</option>
@@ -44,58 +462,56 @@
                             <option value="u_shaped">U-Shaped</option>
                         </select>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Total Revenue ($)</label>
-                        <input type="number" id="total-revenue" value="10000" 
-                               class="border border-gray-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500">
+                    <div class="form-group">
+                        <label for="total-revenue">Total Revenue ($)</label>
+                        <input type="number" id="total-revenue" value="10000">
                     </div>
-                    <div class="flex items-end">
-                        <button onclick="runAttribution()" 
-                                class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500">
-                            Analyze
-                        </button>
+                    <div>
+                        <button onclick="runAttribution()" class="cta-button">Analyze</button>
                     </div>
                 </div>
 
-                <div id="attribution-results" class="hidden">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div id="attribution-results" class="results-container hidden">
+                    <div class="results-grid">
                         <div>
-                            <h3 class="text-lg font-medium mb-4">Attribution Results</h3>
-                            <div id="attribution-table" class="overflow-x-auto">
+                            <h3 class="text-center mb-4">Attribution Results</h3>
+                            <div id="attribution-table" class="results-table">
                                 <!-- Table will be populated by JavaScript -->
                             </div>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium mb-4">Channel Performance</h3>
-                            <canvas id="attribution-chart" width="400" height="300"></canvas>
+                            <h3 class="text-center mb-4">Channel Performance</h3>
+                            <div class="results-chart">
+                                <canvas id="attribution-chart" width="400" height="300"></canvas>
+                            </div>
                         </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button onclick="compareModels()" class="cta-button cta-secondary">Compare All Models</button>
+                    </div>
+                    
+                    <div id="model-comparison" class="results-container hidden mt-4">
+                        <!-- Comparison results will be populated by JavaScript -->
                     </div>
                 </div>
             </div>
-
-            <div class="bg-white rounded-lg shadow-sm p-6">
-                <h3 class="text-lg font-medium mb-4">Model Comparison</h3>
-                <button onclick="compareModels()" 
-                        class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 focus:ring-2 focus:ring-green-500 mb-4">
-                    Compare All Models
-                </button>
-                <div id="model-comparison" class="hidden">
-                    <!-- Comparison results will be populated by JavaScript -->
-                </div>
-            </div>
         </div>
+    </section>
 
-        <!-- SQL Analysis Section -->
-        <div id="sql-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
-                <h2 class="text-xl font-semibold mb-4">SQL-Powered Data Analysis</h2>
+    <!-- SQL Analysis Section -->
+    <section id="sql-section" class="section section-alt hidden">
+        <div class="container">
+            <div class="content-module">
+                <h2>SQL-Powered Data Analysis</h2>
+                <p class="section-subtitle">Query your marketing data with predefined or custom SQL</p>
                 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                    <div class="lg:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">SQL Query</label>
-                        <textarea id="sql-query" rows="8" 
-                                  class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500 font-mono text-sm"
-                                  placeholder="Enter your SQL query here...">SELECT 
+                <div class="results-grid">
+                    <div style="grid-column: 1 / -1;">
+                        <div class="form-group">
+                            <label for="sql-query">SQL Query</label>
+                            <textarea id="sql-query" rows="8" style="font-family: monospace; font-size: 0.9rem;"
+                                      placeholder="Enter your SQL query here...">SELECT 
     channel,
     SUM(spend) as total_spend,
     SUM(revenue) as total_revenue,
@@ -103,45 +519,34 @@
 FROM campaigns 
 GROUP BY channel 
 ORDER BY roas DESC</textarea>
-                        <div class="flex gap-2 mt-2">
-                            <button onclick="executeSQLQuery()" 
-                                    class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500">
-                                Execute Query
-                            </button>
-                            <button onclick="loadPredefinedQuery()" 
-                                    class="bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700 focus:ring-2 focus:ring-gray-500">
-                                Load Predefined
-                            </button>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                            <button onclick="executeSQLQuery()" class="cta-button">Execute Query</button>
+                            <button onclick="loadPredefinedQuery()" class="cta-button cta-secondary">Load Predefined</button>
+                            <button onclick="loadSchema()" class="cta-button cta-secondary">View Schema</button>
                         </div>
                     </div>
+                    
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Predefined Queries</label>
-                        <div id="predefined-queries" class="space-y-2">
+                        <h3 class="mb-4">Predefined Queries</h3>
+                        <div id="predefined-queries" style="display: flex; flex-direction: column; gap: 0.5rem;">
                             <!-- Predefined queries will be loaded by JavaScript -->
                         </div>
-                        
-                        <div class="mt-6">
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Database Schema</label>
-                            <button onclick="loadSchema()" 
-                                    class="w-full bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-500 text-sm">
-                                View Tables & Columns
-                            </button>
+                    </div>
+                    
+                    <div id="sql-results" class="hidden">
+                        <h3 class="mb-4">Query Results</h3>
+                        <div id="sql-table" class="results-table">
+                            <!-- Results table will be populated by JavaScript -->
                         </div>
-                    </div>
-                </div>
-
-                <div id="sql-results" class="hidden">
-                    <h3 class="text-lg font-medium mb-4">Query Results</h3>
-                    <div id="sql-table" class="overflow-x-auto">
-                        <!-- Results table will be populated by JavaScript -->
-                    </div>
-                    <div class="mt-4 text-sm text-gray-600">
-                        <span id="sql-stats"></span>
+                        <div class="mt-4" style="color: #64748b; font-size: 0.9rem;">
+                            <span id="sql-stats"></span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <script src="app.js"></script>
 </body>
