@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revenue Operations Analytics Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/codemirror.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/mode/sql/sql.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #f8fafc;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --card-bg: #ffffff;
+            --sidebar-bg: #0f172a;
+            --sidebar-text: #cbd5e1;
+            --code-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 1rem 0;
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: #334155;
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .nav-item i {
+            width: 20px;
+            margin-right: 0.75rem;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+        }
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            margin-left: auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .sql-editor-container {
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .sql-editor-header {
+            background: #f8fafc;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sql-editor-title {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .sql-editor-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .CodeMirror {
+            height: 200px;
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+
+        .results-container {
+            margin-top: 1rem;
+        }
+
+        .results-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .results-tab {
+            padding: 0.75rem 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border-bottom: 2px solid transparent;
+        }
+
+        .results-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table th {
+            font-weight: 600;
+            background: var(--secondary-color);
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .template-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .template-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .template-card.selected {
+            border-color: var(--primary-color);
+            background: #eff6ff;
+        }
+
+        .template-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .template-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .template-category {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: 0.5rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: var(--primary-color);
+            background: #eff6ff;
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .upload-zone.dragover .upload-icon {
+            color: var(--primary-color);
+        }
+
+        .insights-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .insights-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .insight-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .insight-priority {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-priority.high {
+            background: var(--danger-color);
+        }
+
+        .insight-priority.medium {
+            background: var(--warning-color);
+        }
+
+        .insight-priority.low {
+            background: var(--success-color);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 1rem 0;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+        }
+
+        .loading-spinner {
+            width: 2rem;
+            height: 2rem;
+            border: 3px solid var(--border-color);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #fecaca;
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            background: #f0fdf4;
+            color: #166534;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #bbf7d0;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .parameter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chart-network"></i>
+                    Revenue Ops Analytics
+                </div>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-section">
+                    <div class="nav-section-title">Analytics</div>
+                    <button class="nav-item active" data-page="executive-dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        Executive Dashboard
+                    </button>
+                    <button class="nav-item" data-page="sql-query">
+                        <i class="fas fa-database"></i>
+                        SQL Query Builder
+                    </button>
+                    <button class="nav-item" data-page="templates">
+                        <i class="fas fa-file-code"></i>
+                        Query Templates
+                    </button>
+                    <button class="nav-item" data-page="insights">
+                        <i class="fas fa-lightbulb"></i>
+                        AI Insights
+                    </button>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Data Management</div>
+                    <button class="nav-item" data-page="data-upload">
+                        <i class="fas fa-upload"></i>
+                        Data Upload
+                    </button>
+                    <button class="nav-item" data-page="attribution">
+                        <i class="fas fa-project-diagram"></i>
+                        Attribution Analysis
+                    </button>
+                    <button class="nav-item" data-page="media-mix">
+                        <i class="fas fa-chart-pie"></i>
+                        Media Mix Modeling
+                    </button>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <button class="nav-item" data-page="schema">
+                        <i class="fas fa-sitemap"></i>
+                        Database Schema
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <!-- Executive Dashboard Page -->
+            <div id="executive-dashboard-page" class="page">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Executive Dashboard</h1>
+                        <p class="page-subtitle">Key performance indicators and automated insights</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" id="refresh-dashboard">
+                            <i class="fas fa-refresh"></i>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dashboard-loading" class="loading">
+                    <div class="loading-spinner"></div>
+                </div>
+
+                <div id="dashboard-content" class="hidden">
+                    <div class="insights-container" id="automated-insights">
+                        <h2 class="insights-title">
+                            <i class="fas fa-robot"></i>
+                            AI-Generated Insights
+                        </h2>
+                        <div id="insights-list"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Revenue Attribution by Channel</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="channel-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Campaign Performance Analysis</h3>
+                        </div>
+                        <div id="campaign-performance-table"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SQL Query Builder Page -->
+            <div id="sql-query-page" class="page hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">SQL Query Builder</h1>
+                        <p class="page-subtitle">Write custom SQL queries to analyze your data</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" id="clear-query">
+                            <i class="fas fa-trash"></i>
+                            Clear
+                        </button>
+                        <button class="btn btn-primary" id="execute-query">
+                            <i class="fas fa-play"></i>
+                            Execute Query
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="sql-editor-container">
+                        <div class="sql-editor-header">
+                            <span class="sql-editor-title">SQL Query</span>
+                            <div class="sql-editor-actions">
+                                <button class="btn btn-secondary" id="format-query">Format</button>
+                                <button class="btn btn-secondary" id="save-query">Save</button>
+                            </div>
+                        </div>
+                        <textarea id="sql-editor" placeholder="SELECT * FROM campaigns WHERE spend_total > 1000 ORDER BY start_date DESC;"></textarea>
+                    </div>
+                </div>
+
+                <div id="query-results" class="card hidden">
+                    <div class="results-tabs">
+                        <button class="results-tab active" data-tab="data">Data</button>
+                        <button class="results-tab" data-tab="insights">Insights</button>
+                        <button class="results-tab" data-tab="metadata">Metadata</button>
+                    </div>
+                    
+                    <div id="results-data" class="results-content">
+                        <div class="card-header">
+                            <span id="results-count">0 rows</span>
+                            <button class="btn btn-secondary" id="export-csv">
+                                <i class="fas fa-download"></i>
+                                Export CSV
+                            </button>
+                        </div>
+                        <div id="results-table-container"></div>
+                    </div>
+                    
+                    <div id="results-insights" class="results-content hidden">
+                        <div id="query-insights"></div>
+                    </div>
+                    
+                    <div id="results-metadata" class="results-content hidden">
+                        <div id="query-metadata"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Query Templates Page -->
+            <div id="templates-page" class="page hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Query Templates</h1>
+                        <p class="page-subtitle">Pre-built queries for common analysis scenarios</p>
+                    </div>
+                </div>
+
+                <div id="templates-loading" class="loading">
+                    <div class="loading-spinner"></div>
+                </div>
+
+                <div id="templates-content" class="hidden">
+                    <div class="template-grid" id="templates-grid"></div>
+                    
+                    <div id="template-execution" class="card hidden">
+                        <div class="card-header">
+                            <h3 class="card-title" id="selected-template-title">Template Parameters</h3>
+                            <button class="btn btn-primary" id="run-template">
+                                <i class="fas fa-play"></i>
+                                Run Query
+                            </button>
+                        </div>
+                        <div class="parameter-grid" id="template-parameters"></div>
+                        <div id="template-results"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Upload Page -->
+            <div id="data-upload-page" class="page hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Data Upload</h1>
+                        <p class="page-subtitle">Upload campaign data, attribution data, and revenue data</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Upload Files</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Data Type</label>
+                        <select class="form-select" id="upload-data-type">
+                            <option value="campaign-data">Campaign Performance Data</option>
+                            <option value="attribution-data">Attribution/Touchpoint Data</option>
+                            <option value="revenue-data">Revenue/Transaction Data</option>
+                        </select>
+                    </div>
+
+                    <div id="upload-zone" class="upload-zone">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p><strong>Drop files here</strong> or click to select</p>
+                        <p>Supports CSV, Excel, and JSON files (max 50MB)</p>
+                        <input type="file" id="file-input" accept=".csv,.xlsx,.xls,.json" style="display: none;">
+                    </div>
+
+                    <div id="upload-progress" class="hidden">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <p id="upload-status">Processing...</p>
+                    </div>
+
+                    <div id="upload-results" class="hidden">
+                        <h4>Upload Results</h4>
+                        <div id="upload-summary"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights Page -->
+            <div id="insights-page" class="page hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">AI-Generated Insights</h1>
+                        <p class="page-subtitle">Automated analysis and recommendations</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="generate-insights">
+                            <i class="fas fa-magic"></i>
+                            Generate New Insights
+                        </button>
+                    </div>
+                </div>
+
+                <div id="insights-loading" class="loading hidden">
+                    <div class="loading-spinner"></div>
+                </div>
+
+                <div id="insights-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Insights</h3>
+                        </div>
+                        <div id="insights-display"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Database Schema Page -->
+            <div id="schema-page" class="page hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Database Schema</h1>
+                        <p class="page-subtitle">Available tables and columns for querying</p>
+                    </div>
+                </div>
+
+                <div id="schema-loading" class="loading">
+                    <div class="loading-spinner"></div>
+                </div>
+
+                <div id="schema-content" class="hidden">
+                    <div id="schema-tables"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="advanced.js"></script>
+</body>
+</html>
