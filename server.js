@@ -134,7 +134,9 @@ app.get('/migrate', async (req, res) => {
     logger.error('Manual migration failed:', error);
     res.status(500).json({
       success: false,
-      message: 'Migration failed: ' + error.message,
+      message: 'Migration failed: ' + (error.message || error.toString() || 'Unknown error'),
+      error_type: error.name || 'Unknown',
+      error_code: error.code || 'Unknown',
       timestamp: new Date().toISOString()
     });
   }
