@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MarketingAI - ML-Powered MMM & Incrementality Engine</title>
-    <meta name="description" content="Connect your marketing platforms and get real-time ML-powered MMM analysis. Automated data ingestion, intelligent insights, and continuous optimization recommendations.">
+    <title>Marketing Analytics Platform - CSV Upload & Analysis</title>
+    <meta name="description" content="Upload your marketing data CSV files and get sophisticated MMM analysis, attribution modeling, and incrementality measurement.">
     
-    <!-- Modern Font - Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -23,788 +22,282 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             line-height: 1.6;
-            color: #0f1419;
-            background: #ffffff;
+            color: #e2e8f0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
             font-weight: 400;
-            font-feature-settings: 'cv11', 'ss01';
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
         }
         
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 2rem;
         }
         
-        /* Header Styles */
-        .site-header {
-            background: rgba(255, 255, 255, 0.95);
-            color: #0f1419;
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            border-bottom: 1px solid #e2e8f0;
-            backdrop-filter: blur(10px);
-        }
-        
-        .site-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        .site-logo {
-            font-size: 1.5rem;
-            font-weight: 600;
-            letter-spacing: -0.025em;
-            color: #0f1419;
-            text-decoration: none;
-        }
-        
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            margin: 0;
-            padding: 0;
-        }
-        
-        .nav-links a {
-            color: #0f1419;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            letter-spacing: -0.025em;
-        }
-        
-        .nav-links a:hover {
-            color: #1a1a1a;
-        }
-        
-        .nav-links a.active {
-            color: #0f1419;
-            font-weight: 600;
-            position: relative;
-        }
-        
-        .nav-links a.active::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: #6b5b95;
-            border-radius: 1px;
-        }
-        
-        /* Hero Section */
-        .hero {
-            background-color: #f7eed5;
-            background-image: repeating-radial-gradient( circle at 0 0, transparent 0, #f7eed5 80px ), repeating-linear-gradient( #d6d3ee25, #d6d3ee );
-            color: #0f1419;
-            padding: 60px 0 50px;
+        .header {
             text-align: center;
-            margin-top: 80px;
-        }
-        
-        .content-module {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 3rem 4rem;
-            margin: 0 auto;
-            max-width: 1100px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        }
-        
-        .hero h1 {
-            font-size: 3.2rem;
-            margin: 2rem auto 1.5rem;
-            font-weight: 700;
-            line-height: 1.2;
-            letter-spacing: -0.025em;
-            max-width: 900px;
-        }
-        
-        .hero .subtitle {
-            font-size: 1.25rem;
             margin-bottom: 3rem;
-            max-width: 750px;
-            margin-left: auto;
-            margin-right: auto;
-            opacity: 0.9;
-            line-height: 1.6;
-            font-weight: 400;
-            color: #1a1a1a;
         }
         
-        .hero-cta {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        
-        .cta-button {
-            background: #6b5b95;
-            color: #ffffff;
-            padding: 1rem 2rem;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            display: inline-block;
-            transition: all 0.3s ease;
-            border: 2px solid #6b5b95;
-            cursor: pointer;
-        }
-        
-        .cta-button:hover {
-            background: #5a4a7c;
-            color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(107, 91, 149, 0.3);
-        }
-        
-        .cta-secondary {
-            background: transparent;
-            border: 2px solid #374151;
-            color: #1a1a1a;
-            margin-left: 1rem;
-        }
-        
-        .cta-secondary:hover {
-            background: #374151;
-            color: #ffffff;
-            box-shadow: 0 8px 25px rgba(55, 65, 81, 0.3);
-        }
-        
-        /* Section Styles */
-        .section {
-            padding: 60px 0;
-        }
-        
-        .section-alt {
-            background-color: #f7eed5;
-            background-image: repeating-radial-gradient( circle at 100% 100%, transparent 0, #f7eed5 80px ), repeating-linear-gradient( #d6d3ee30, #d6d3ee );
-            border-top: 1px solid #e8e2d4;
-        }
-        
-        .section h2 {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 1rem;
-            color: #0f1419;
+        .header h1 {
+            font-size: 3rem;
             font-weight: 700;
-            letter-spacing: -0.025em;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
-        .section-subtitle {
-            text-align: center;
-            font-size: 1.1rem;
-            color: #1a1a1a;
-            margin-bottom: 2.5rem;
-            max-width: 650px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.6;
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
         }
         
-        /* Analytics Content */
-        .analytics-content {
-            background: #ffffff;
+        .upload-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .upload-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
             border-radius: 12px;
             padding: 2rem;
-            margin: 2rem 0;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        }
-        
-        .tab-nav {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 1rem;
-        }
-        
-        .tab-button {
-            background: transparent;
-            border: 1px solid #e2e8f0;
-            color: #64748b;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            font-weight: 500;
+            text-align: center;
             cursor: pointer;
             transition: all 0.3s ease;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         
-        .tab-button.active {
-            background: #6b5b95;
-            color: #ffffff;
-            border-color: #6b5b95;
+        .upload-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-5px);
         }
         
-        .tab-button:hover:not(.active) {
-            background: #f8fafc;
-            border-color: #cbd5e1;
+        .upload-card.has-file {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.5);
         }
         
-        /* Form Styles */
-        .form-group {
-            margin-bottom: 1.5rem;
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
         }
         
-        .form-group label {
-            display: block;
-            color: #0f1419;
-            font-weight: 500;
+        .upload-title {
+            font-size: 1.3rem;
+            font-weight: 600;
             margin-bottom: 0.5rem;
-            font-size: 0.95rem;
+            color: #ffffff;
         }
         
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-family: inherit;
-            transition: border-color 0.3s ease;
-            background: #ffffff;
+        .upload-description {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
         }
         
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #6b5b95;
+        .upload-status {
+            margin-top: 1rem;
+            font-size: 0.9rem;
         }
         
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr auto;
-            gap: 1rem;
-            align-items: end;
+        .data-preview {
+            margin-top: 1rem;
+            text-align: left;
+            font-size: 0.8rem;
         }
         
-        /* Results Styles */
+        .hidden {
+            display: none;
+        }
+        
+        .run-analysis-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2rem auto;
+            display: block;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .run-analysis-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .analysis-progress {
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
         .results-container {
             margin-top: 2rem;
         }
         
-        .results-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        
-        .results-table {
-            overflow-x: auto;
-        }
-        
-        .results-table table {
-            width: 100%;
-            border-collapse: collapse;
-            background: #ffffff;
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
             border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
         }
         
-        .results-table th,
-        .results-table td {
-            padding: 0.75rem;
-            text-align: left;
-            border-bottom: 1px solid #e2e8f0;
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
         
-        .results-table th {
-            background: #f8fafc;
-            font-weight: 600;
-            color: #374151;
-            font-size: 0.875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.025em;
-        }
-        
-        .results-table td {
-            color: #1f2937;
-        }
-        
-        .results-chart {
-            background: #ffffff;
+        .sample-data {
+            margin-top: 1rem;
             padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
             border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            border-left: 4px solid rgba(255, 255, 255, 0.3);
         }
         
-        /* Utility Classes */
-        .hidden { display: none; }
-        .text-center { text-align: center; }
-        .mb-4 { margin-bottom: 1rem; }
-        .mt-4 { margin-top: 1rem; }
+        .sample-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
         
-        /* Responsive Design */
+        .sample-format {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
         @media (max-width: 768px) {
-            .hero {
-                margin-top: 70px;
-                padding: 50px 0 40px;
+            .container {
+                padding: 1rem;
             }
             
-            .hero h1 {
-                font-size: 2.2rem;
-                line-height: 1.3;
+            .header h1 {
+                font-size: 2rem;
             }
             
-            .hero .subtitle {
-                font-size: 1.1rem;
+            .upload-section {
+                padding: 2rem 1rem;
             }
             
-            .content-module {
-                padding: 2rem;
-                max-width: 95%;
-            }
-            
-            .form-row {
+            .upload-grid {
                 grid-template-columns: 1fr;
                 gap: 1rem;
-            }
-            
-            .results-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .tab-nav {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-            
-            .section {
-                padding: 35px 0;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="site-header">
-        <div class="site-nav">
-            <a href="/" class="site-logo">MarketingAI</a>
-            <nav class="nav-menu">
-                <ul class="nav-links">
-                    <li><a href="/" class="active">Dashboard</a></li>
-                    <li><a href="/connectors">Data Sources</a></li>
-                    <li><a href="/ml-models">ML Pipeline</a></li>
-                    <li><a href="/insights">AI Insights</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="content-module">
-                <h1>Marketing Analytics Platform</h1>
-                <p class="subtitle">Upload your marketing data CSV files and get sophisticated MMM analysis, attribution modeling, and incrementality measurement with real statistical insights.</p>
+    <div class="container">
+        <header class="header">
+            <h1>Marketing Analytics Platform</h1>
+            <p class="subtitle">Upload your marketing data CSV files and get sophisticated MMM analysis, attribution modeling, and incrementality measurement with real statistical insights.</p>
+        </header>
+        
+        <section class="upload-section">
+            <div class="upload-grid">
+                <div class="upload-card" data-upload="spend" onclick="document.getElementById('spend-upload').click()">
+                    <div class="upload-icon">📊</div>
+                    <div class="upload-title">Spend Data</div>
+                    <div class="upload-description">Upload CSV with marketing spend by channel and date</div>
+                    <div class="upload-status"></div>
+                    <div class="data-preview"></div>
+                    <input type="file" id="spend-upload" accept=".csv" data-type="spend" style="display: none;">
+                </div>
                 
-                <!-- Tab Navigation -->
-                <div class="tab-nav">
-                    <button onclick="switchTab('upload')" id="upload-tab" class="tab-button active">
-                        Data Upload
-                    </button>
-                    <button onclick="switchTab('mmm')" id="mmm-tab" class="tab-button">
-                        MMM Analysis
-                    </button>
-                    <button onclick="switchTab('attribution')" id="attribution-tab" class="tab-button">
-                        Attribution
-                    </button>
-                    <button onclick="switchTab('insights')" id="insights-tab" class="tab-button">
-                        Insights
-                    </button>
+                <div class="upload-card" data-upload="revenue" onclick="document.getElementById('revenue-upload').click()">
+                    <div class="upload-icon">💰</div>
+                    <div class="upload-title">Revenue Data</div>
+                    <div class="upload-description">Upload CSV with revenue/conversions by date</div>
+                    <div class="upload-status"></div>
+                    <div class="data-preview"></div>
+                    <input type="file" id="revenue-upload" accept=".csv" data-type="revenue" style="display: none;">
+                </div>
+                
+                <div class="upload-card" data-upload="external" onclick="document.getElementById('external-upload').click()">
+                    <div class="upload-icon">🌍</div>
+                    <div class="upload-title">External Factors</div>
+                    <div class="upload-description">Upload CSV with external variables (optional)</div>
+                    <div class="upload-status"></div>
+                    <div class="data-preview"></div>
+                    <input type="file" id="external-upload" accept=".csv" data-type="external" style="display: none;">
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- CSV Upload Section -->
-    <section id="upload-section" class="section">
-        <div class="container">
-            <div class="analytics-content">
-                <h2>Upload Your Marketing Data</h2>
-                <p class="section-subtitle">Upload CSV files with your marketing spend, revenue, and external data for comprehensive MMM analysis</p>
+            
+            <button class="run-analysis-btn" onclick="runAnalysis()">Run MMM Analysis</button>
+            
+            <div class="analysis-progress"></div>
+            
+            <div class="results-container"></div>
+        </section>
+        
+        <section class="upload-section">
+            <h3 style="color: #ffffff; margin-bottom: 1rem; text-align: center;">Sample Data Format</h3>
+            <div class="upload-grid">
+                <div class="sample-data">
+                    <div class="sample-title">Spend Data CSV</div>
+                    <div class="sample-format">
+date,channel,spend<br>
+2024-01-01,Google Ads,1500<br>
+2024-01-01,Facebook,1200<br>
+2024-01-01,LinkedIn,800
+                    </div>
+                </div>
                 
-                <!-- Upload Cards -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
-                    <!-- Spend Data Upload -->
-                    <div style="background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;" 
-                         ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'spend')" 
-                         onmouseenter="this.style.borderColor='#6b5b95'" onmouseleave="this.style.borderColor='#cbd5e1'">
-                        <h3 style="color: #0f1419; margin-bottom: 1rem;">📊 Ad Spend Data</h3>
-                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Upload daily/weekly spend data by channel</p>
-                        <p style="color: #9ca3af; font-size: 0.8rem; margin-bottom: 1rem;">Required columns: date, channel, spend, impressions, clicks</p>
-                        
-                        <input type="file" id="spend-upload" accept=".csv" style="display: none;" onchange="handleFileUpload(event, 'spend')">
-                        <button onclick="document.getElementById('spend-upload').click()" class="cta-button" style="width: 100%; margin-bottom: 1rem;">
-                            Choose CSV File
-                        </button>
-                        <div style="font-size: 0.8rem; color: #64748b;">or drag and drop CSV file here</div>
-                        <div id="spend-status" style="margin-top: 1rem;"></div>
-                        <div id="spend-preview" style="margin-top: 1rem; display: none;"></div>
-                    </div>
-
-                    <!-- Revenue Data Upload -->
-                    <div style="background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;" 
-                         ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'revenue')"
-                         onmouseenter="this.style.borderColor='#6b5b95'" onmouseleave="this.style.borderColor='#cbd5e1'">
-                        <h3 style="color: #0f1419; margin-bottom: 1rem;">💰 Revenue Data</h3>
-                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Upload daily/weekly revenue and conversions</p>
-                        <p style="color: #9ca3af; font-size: 0.8rem; margin-bottom: 1rem;">Required columns: date, revenue, conversions, orders</p>
-                        
-                        <input type="file" id="revenue-upload" accept=".csv" style="display: none;" onchange="handleFileUpload(event, 'revenue')">
-                        <button onclick="document.getElementById('revenue-upload').click()" class="cta-button" style="width: 100%; margin-bottom: 1rem;">
-                            Choose CSV File
-                        </button>
-                        <div style="font-size: 0.8rem; color: #64748b;">or drag and drop CSV file here</div>
-                        <div id="revenue-status" style="margin-top: 1rem;"></div>
-                        <div id="revenue-preview" style="margin-top: 1rem; display: none;"></div>
-                    </div>
-
-                    <!-- External Data Upload -->
-                    <div style="background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;" 
-                         ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'external')"
-                         onmouseenter="this.style.borderColor='#6b5b95'" onmouseleave="this.style.borderColor='#cbd5e1'">
-                        <h3 style="color: #0f1419; margin-bottom: 1rem;">🌍 External Factors</h3>
-                        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Upload seasonality, economic, competitor data (optional)</p>
-                        <p style="color: #9ca3af; font-size: 0.8rem; margin-bottom: 1rem;">Required columns: date, factor_name, value</p>
-                        
-                        <input type="file" id="external-upload" accept=".csv" style="display: none;" onchange="handleFileUpload(event, 'external')">
-                        <button onclick="document.getElementById('external-upload').click()" class="cta-button cta-secondary" style="width: 100%; margin-bottom: 1rem;">
-                            Choose CSV File
-                        </button>
-                        <div style="font-size: 0.8rem; color: #64748b;">or drag and drop CSV file here</div>
-                        <div id="external-status" style="margin-top: 1rem;"></div>
-                        <div id="external-preview" style="margin-top: 1rem; display: none;"></div>
+                <div class="sample-data">
+                    <div class="sample-title">Revenue Data CSV</div>
+                    <div class="sample-format">
+date,revenue<br>
+2024-01-01,5000<br>
+2024-01-02,4800<br>
+2024-01-03,5200
                     </div>
                 </div>
-
-                <!-- Upload Summary -->
-                <div id="upload-summary" style="background: #dcfce7; border: 1px solid #16a34a; border-radius: 12px; padding: 2rem; margin: 2rem 0; display: none;">
-                    <h3 style="color: #0f1419; margin-bottom: 1rem;">✅ Data Upload Summary</h3>
-                    <div id="upload-summary-content"></div>
-                    <div style="text-align: center; margin-top: 1.5rem;">
-                        <button onclick="processData()" class="cta-button" style="padding: 1rem 2rem;">
-                            🚀 Process Data & Generate Insights
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Sample Data Templates -->
-                <div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 12px; padding: 1.5rem; margin: 2rem 0;">
-                    <h4 style="color: #0f1419; margin-bottom: 1rem;">📋 Sample Data Templates</h4>
-                    <p style="color: #64748b; margin-bottom: 1rem;">Need help formatting your data? Download our sample CSV templates:</p>
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <button onclick="downloadSampleCSV('spend')" class="cta-button cta-secondary" style="font-size: 0.9rem;">
-                            📊 Download Spend Template
-                        </button>
-                        <button onclick="downloadSampleCSV('revenue')" class="cta-button cta-secondary" style="font-size: 0.9rem;">
-                            💰 Download Revenue Template
-                        </button>
-                        <button onclick="downloadSampleCSV('external')" class="cta-button cta-secondary" style="font-size: 0.9rem;">
-                            🌍 Download External Template
-                        </button>
+                
+                <div class="sample-data">
+                    <div class="sample-title">External Factors CSV</div>
+                    <div class="sample-format">
+date,weather,events,competition<br>
+2024-01-01,sunny,holiday,low<br>
+2024-01-02,rainy,normal,medium<br>
+2024-01-03,cloudy,sale,high
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- MMM Analysis Section -->
-    <section id="mmm-section" class="section section-alt hidden">
-        <div class="container">
-            <div class="analytics-content">
-                <h2>Media Mix Modeling Analysis</h2>
-                <p class="section-subtitle">Advanced statistical analysis of your uploaded data to measure channel effectiveness and optimize budget allocation</p>
-                
-                <div id="mmm-controls" style="background: #ffffff; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8f0; margin-bottom: 2rem; display: none;">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="mmm-model">MMM Model Type</label>
-                            <select id="mmm-model">
-                                <option value="adstock">Adstock Model</option>
-                                <option value="saturation">Saturation Curves</option>
-                                <option value="adstock_saturation">Adstock + Saturation</option>
-                                <option value="bayesian">Bayesian MMM</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="mmm-timeframe">Analysis Period</label>
-                            <select id="mmm-timeframe">
-                                <option value="all">All Available Data</option>
-                                <option value="last_12m">Last 12 Months</option>
-                                <option value="last_6m">Last 6 Months</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="mmm-confidence">Confidence Level</label>
-                            <select id="mmm-confidence">
-                                <option value="0.95">95% Confidence</option>
-                                <option value="0.90">90% Confidence</option>
-                                <option value="0.80">80% Confidence</option>
-                            </select>
-                        </div>
-                        <div>
-                            <button onclick="runMMM()" class="cta-button">Run MMM Analysis</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="no-data-message" style="text-align: center; padding: 3rem; color: #64748b;">
-                    <h3>📊 No Data Uploaded Yet</h3>
-                    <p style="margin: 1rem 0;">Upload your spend and revenue data to get started with MMM analysis</p>
-                    <button onclick="switchTab('upload')" class="cta-button">Upload Data First</button>
-                </div>
-
-                <div id="mmm-results" style="display: none;">
-                    <div class="results-grid">
-                        <div>
-                            <h3 class="text-center mb-4">Channel Contribution</h3>
-                            <div class="results-chart">
-                                <canvas id="mmm-contribution-chart" width="400" height="300"></canvas>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-center mb-4">Saturation Analysis</h3>
-                            <div class="results-chart">
-                                <canvas id="mmm-saturation-chart" width="400" height="300"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div style="background: #ffffff; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8f0; margin: 2rem 0;">
-                        <h3 class="text-center mb-4">Channel Performance Metrics</h3>
-                        <div id="mmm-metrics-table" class="results-table"></div>
-                    </div>
-                    
-                    <div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 1.5rem;">
-                        <h4 style="color: #0f1419; margin-bottom: 1rem;">💡 MMM Insights & Recommendations</h4>
-                        <div id="mmm-insights"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Attribution Analysis Section -->
-    <section id="attribution-section" class="section hidden">
-        <div class="container">
-            <div class="analytics-content">
-                <h2>Marketing Attribution Analysis</h2>
-                <p class="section-subtitle">Analyze channel performance using different attribution models on your uploaded data</p>
-                
-                <div id="attribution-controls" style="background: #ffffff; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8f0; margin-bottom: 2rem; display: none;">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="attribution-model">Attribution Model</label>
-                            <select id="attribution-model">
-                                <option value="linear">Linear</option>
-                                <option value="first_touch">First Touch</option>
-                                <option value="last_touch">Last Touch</option>
-                                <option value="time_decay">Time Decay</option>
-                                <option value="u_shaped">U-Shaped</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="total-revenue">Total Revenue ($)</label>
-                            <input type="number" id="total-revenue" value="100000">
-                        </div>
-                        <div>
-                            <button onclick="runAttribution()" class="cta-button">Run Attribution</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="no-attribution-data" style="text-align: center; padding: 3rem; color: #64748b;">
-                    <h3>🎯 No Data Available for Attribution</h3>
-                    <p style="margin: 1rem 0;">Upload your marketing data to analyze attribution patterns</p>
-                    <button onclick="switchTab('upload')" class="cta-button">Upload Data First</button>
-                </div>
-
-                <div id="attribution-results" style="display: none;">
-                    <div class="results-grid">
-                        <div>
-                            <h3 class="text-center mb-4">Attribution Results</h3>
-                            <div id="attribution-table" class="results-table"></div>
-                        </div>
-                        <div>
-                            <h3 class="text-center mb-4">Channel Performance</h3>
-                            <div class="results-chart">
-                                <canvas id="attribution-chart" width="400" height="300"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div style="text-align: center; margin-top: 2rem;">
-                        <button onclick="compareAttributionModels()" class="cta-button cta-secondary">Compare All Models</button>
-                    </div>
-                    
-                    <div id="attribution-comparison" style="display: none; margin-top: 2rem;">
-                        <h3 class="text-center mb-4">Model Comparison</h3>
-                        <div id="attribution-comparison-table" class="results-table"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Insights Section -->
-    <section id="insights-section" class="section hidden">
-        <div class="container">
-            <div class="analytics-content">
-                <h2>AI-Powered Marketing Intelligence</h2>
-                <p class="section-subtitle">Real-time insights, anomaly detection, and optimization recommendations powered by machine learning</p>
-                
-                <!-- Current Alerts -->
-                <div class="insights-alerts" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                    <h3 style="color: #dc2626; margin-bottom: 1.5rem;">🚨 Active Alerts (3)</h3>
-                    <div class="alerts-grid" style="display: grid; gap: 1rem;">
-                        <div class="alert-item" style="background: #ffffff; border-left: 4px solid #ef4444; padding: 1rem; border-radius: 8px;">
-                            <div style="display: flex; justify-content: between; align-items: start;">
-                                <div style="flex: 1;">
-                                    <div style="font-weight: 600; color: #dc2626; margin-bottom: 0.5rem;">Google Ads Performance Anomaly</div>
-                                    <div style="font-size: 0.9rem; color: #64748b; margin-bottom: 0.5rem;">CPA increased 34% vs. 7-day average (detected 23 minutes ago)</div>
-                                    <div style="font-size: 0.85rem; color: #374151;">Recommended action: Review keyword bidding strategy and pause underperforming ad groups</div>
-                                </div>
-                                <button class="cta-button cta-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem; margin-left: 1rem;">Investigate</button>
-                            </div>
-                        </div>
-                        
-                        <div class="alert-item" style="background: #ffffff; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 8px;">
-                            <div style="display: flex; justify-content: between; align-items: start;">
-                                <div style="flex: 1;">
-                                    <div style="font-weight: 600; color: #f59e0b; margin-bottom: 0.5rem;">Meta Ads Saturation Alert</div>
-                                    <div style="font-size: 0.9rem; color: #64748b; margin-bottom: 0.5rem;">Campaign reaching 89% saturation point - diminishing returns detected</div>
-                                    <div style="font-size: 0.85rem; color: #374151;">Recommended action: Reallocate 15% of budget to LinkedIn or increase creative variety</div>
-                                </div>
-                                <button class="cta-button cta-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem; margin-left: 1rem;">Optimize</button>
-                            </div>
-                        </div>
-                        
-                        <div class="alert-item" style="background: #ffffff; border-left: 4px solid #6b5b95; padding: 1rem; border-radius: 8px;">
-                            <div style="display: flex; justify-content: between; align-items: start;">
-                                <div style="flex: 1;">
-                                    <div style="font-weight: 600; color: #6b5b95; margin-bottom: 0.5rem;">Cross-Channel Opportunity</div>
-                                    <div style="font-size: 0.9rem; color: #64748b; margin-bottom: 0.5rem;">LinkedIn shows 12% incrementality lift potential based on current audience overlap</div>
-                                    <div style="font-size: 0.85rem; color: #374151;">Recommended action: Test $2K budget shift from Display to LinkedIn for 2 weeks</div>
-                                </div>
-                                <button class="cta-button" style="padding: 0.5rem 1rem; font-size: 0.8rem; margin-left: 1rem;">Test</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Key Insights -->
-                <div class="key-insights" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin: 2rem 0;">
-                    <div class="insight-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; position: relative;">
-                        <div style="position: absolute; top: -8px; right: 1rem; background: #16a34a; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">HIGH CONFIDENCE</div>
-                        <h3 style="color: #0f1419; margin-bottom: 1rem;">💡 Budget Reallocation Opportunity</h3>
-                        <div style="font-size: 0.9rem; color: #64748b; line-height: 1.5; margin-bottom: 1.5rem;">
-                            ML models predict 18% ROAS improvement by shifting $5K monthly from Google Display to Google Search campaigns. Historical data shows Search has 23% higher conversion rate for your target audience.
-                        </div>
-                        <div style="display: flex; gap: 1rem;">
-                            <div style="background: #f0f9ff; padding: 0.75rem; border-radius: 6px; flex: 1; text-align: center;">
-                                <div style="font-size: 1.2rem; font-weight: bold; color: #0369a1;">+18%</div>
-                                <div style="font-size: 0.8rem; color: #64748b;">Projected ROAS Lift</div>
-                            </div>
-                            <div style="background: #f0f9ff; padding: 0.75rem; border-radius: 6px; flex: 1; text-align: center;">
-                                <div style="font-size: 1.2rem; font-weight: bold; color: #0369a1;">97.2%</div>
-                                <div style="font-size: 0.8rem; color: #64748b;">Confidence Level</div>
-                            </div>
-                        </div>
-                        <button class="cta-button" style="width: 100%; margin-top: 1rem;" onclick="implementRecommendation('budget-shift')">Implement Recommendation</button>
-                    </div>
-
-                    <div class="insight-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; position: relative;">
-                        <div style="position: absolute; top: -8px; right: 1rem; background: #f59e0b; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">MEDIUM CONFIDENCE</div>
-                        <h3 style="color: #0f1419; margin-bottom: 1rem;">📊 Incrementality Insight</h3>
-                        <div style="font-size: 0.9rem; color: #64748b; line-height: 1.5; margin-bottom: 1.5rem;">
-                            Your email campaigns are providing 28% incremental lift to paid social performance. Users who receive emails convert 40% more often from Facebook ads within 48 hours.
-                        </div>
-                        <div style="display: flex; gap: 1rem;">
-                            <div style="background: #fef3c7; padding: 0.75rem; border-radius: 6px; flex: 1; text-align: center;">
-                                <div style="font-size: 1.2rem; font-weight: bold; color: #f59e0b;">+28%</div>
-                                <div style="font-size: 0.8rem; color: #64748b;">Cross-Channel Lift</div>
-                            </div>
-                            <div style="background: #fef3c7; padding: 0.75rem; border-radius: 6px; flex: 1; text-align: center;">
-                                <div style="font-size: 1.2rem; font-weight: bold; color: #f59e0b;">85.4%</div>
-                                <div style="font-size: 0.8rem; color: #64748b;">Confidence Level</div>
-                            </div>
-                        </div>
-                        <button class="cta-button cta-secondary" style="width: 100%; margin-top: 1rem;" onclick="viewDetailedAnalysis('email-social-lift')">View Detailed Analysis</button>
-                    </div>
-
-                    <div class="insight-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; position: relative;">
-                        <div style="position: absolute; top: -8px; right: 1rem; background: #6b5b95; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">PREDICTIVE</div>
-                        <h3 style="color: #0f1419; margin-bottom: 1rem;">🎯 Audience Expansion</h3>
-                        <div style="font-size: 0.9rem; color: #64748b; line-height: 1.5; margin-bottom: 1.5rem;">
-                            AI-identified lookalike audience segments show 34% higher engagement rates. Expanding to similar demographics could increase your addressable market by 45K users.
-                        </div>
-                        <div style="display: flex; gap: 1rem;">
-                            <div style="background: #f3e8ff; padding: 0.75rem; border-radius: 6px; flex: 1; text-align: center;">
-                                <div style="font-size: 1.2rem; font-weight: bold; color: #6b5b95;">+45K</div>
-                                <div style="font-size: 0.8rem; color: #64748b;">New Addressable Users</div>
-                            </div>
-                            <div style="background: #f3e8ff; padding: 0.75rem; border-radius: 6px; flex: 1; text-align: center;">
-                                <div style="font-size: 1.2rem; font-weight: bold; color: #6b5b95;">+34%</div>
-                                <div style="font-size: 0.8rem; color: #64748b;">Engagement Lift</div>
-                            </div>
-                        </div>
-                        <button class="cta-button cta-secondary" style="width: 100%; margin-top: 1rem;" onclick="startAudienceTest('lookalike-expansion')">Start Test Campaign</button>
-                    </div>
-                </div>
-
-                <!-- AI Assistant Chat -->
-                <div class="ai-chat" style="background: linear-gradient(135deg, #6b5b95 0%, #8b7cc8 100%); border-radius: 12px; padding: 2rem; margin: 2rem 0; color: white;">
-                    <h3 style="margin-bottom: 1.5rem; color: white;">🤖 Ask MarketingAI Assistant</h3>
-                    <div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; font-size: 0.9rem;">
-                        "Why is my Google Ads CPA increasing while Facebook CPA is decreasing?"
-                    </div>
-                    <div style="background: rgba(255,255,255,0.15); border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; line-height: 1.5;">
-                        Based on your data, Google Ads is experiencing auction pressure in your target keywords (+12% competition), while Facebook's algorithm has optimized your audience after 3 weeks of learning. Consider: 1) Adding negative keywords to Google, 2) Testing Facebook budget expansion, 3) Cross-promoting high-performing Facebook creatives in Google Display.
-                    </div>
-                    <div style="display: flex; gap: 1rem;">
-                        <input type="text" placeholder="Ask about your marketing performance..." style="flex: 1; padding: 0.75rem; border-radius: 6px; border: none; color: #0f1419;">
-                        <button class="cta-button" style="background: white; color: #6b5b95; border: none;">Ask AI</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+        </section>
+    </div>
+    
     <script src="app.js"></script>
 </body>
 </html>

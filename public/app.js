@@ -588,13 +588,33 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('📊 CSV Analytics Platform initialized successfully!');
     
     // Setup file input event listeners
-    const spendInput = document.querySelector('input[data-type="spend"]');
-    const revenueInput = document.querySelector('input[data-type="revenue"]');
-    const externalInput = document.querySelector('input[data-type="external"]');
+    const spendInput = document.getElementById('spend-upload');
+    const revenueInput = document.getElementById('revenue-upload');
+    const externalInput = document.getElementById('external-upload');
     
-    if (spendInput) spendInput.addEventListener('change', (e) => handleFileUpload(e.target, 'spend'));
-    if (revenueInput) revenueInput.addEventListener('change', (e) => handleFileUpload(e.target, 'revenue'));
-    if (externalInput) externalInput.addEventListener('change', (e) => handleFileUpload(e.target, 'external'));
+    if (spendInput) {
+        spendInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileUpload(e.target, 'spend');
+            }
+        });
+    }
+    
+    if (revenueInput) {
+        revenueInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileUpload(e.target, 'revenue');
+            }
+        });
+    }
+    
+    if (externalInput) {
+        externalInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileUpload(e.target, 'external');
+            }
+        });
+    }
     
     // Setup drag and drop for upload cards
     document.querySelectorAll('.upload-card').forEach(card => {
@@ -614,10 +634,26 @@ document.addEventListener('DOMContentLoaded', function() {
             const files = e.dataTransfer.files;
             if (files.length > 0) {
                 const dataType = card.getAttribute('data-upload');
-                const fileInput = card.querySelector('input[type="file"]');
+                const fileInput = document.getElementById(`${dataType}-upload`);
                 fileInput.files = files;
                 handleFileUpload(fileInput, dataType);
             }
         });
+    });
+    
+    // Add click debugging
+    document.querySelector('.upload-card[data-upload="spend"]')?.addEventListener('click', () => {
+        console.log('Spend card clicked');
+        document.getElementById('spend-upload').click();
+    });
+    
+    document.querySelector('.upload-card[data-upload="revenue"]')?.addEventListener('click', () => {
+        console.log('Revenue card clicked');
+        document.getElementById('revenue-upload').click();
+    });
+    
+    document.querySelector('.upload-card[data-upload="external"]')?.addEventListener('click', () => {
+        console.log('External card clicked');
+        document.getElementById('external-upload').click();
     });
 });

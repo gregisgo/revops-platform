@@ -314,6 +314,24 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+// Handle other routes that might be requested
+app.get('/ml-models', (req, res) => {
+  res.redirect('/');
+});
+
+app.get('/data-connectors', (req, res) => {
+  res.redirect('/');
+});
+
+app.get('/insights', (req, res) => {
+  res.redirect('/');
+});
+
+// Catch all other routes
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
 app.listen(PORT, () => {
   console.log(`Performance Marketing Analytics Platform running on port ${PORT}`);
 });
