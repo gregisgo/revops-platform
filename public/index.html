@@ -3,615 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Revenue Operations Platform</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #3b82f6;
-            --secondary-color: #f8fafc;
-            --success-color: #10b981;
-            --warning-color: #f59e0b;
-            --danger-color: #ef4444;
-            --text-primary: #1f2937;
-            --text-secondary: #6b7280;
-            --border-color: #e5e7eb;
-            --card-bg: #ffffff;
-            --sidebar-bg: #1f2937;
-            --sidebar-text: #d1d5db;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--secondary-color);
-            color: var(--text-primary);
-            line-height: 1.6;
-        }
-
-        .app-container {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        .sidebar {
-            width: 260px;
-            background: var(--sidebar-bg);
-            color: var(--sidebar-text);
-            display: flex;
-            flex-direction: column;
-            position: fixed;
-            height: 100vh;
-            overflow-y: auto;
-        }
-
-        .sidebar-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid #374151;
-        }
-
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: white;
-        }
-
-        .nav-menu {
-            flex: 1;
-            padding: 1rem 0;
-        }
-
-        .nav-item {
-            display: block;
-            padding: 0.75rem 1.5rem;
-            color: var(--sidebar-text);
-            text-decoration: none;
-            transition: all 0.2s;
-            border: none;
-            background: none;
-            width: 100%;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .nav-item:hover {
-            background: #374151;
-            color: white;
-        }
-
-        .nav-item.active {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        .nav-item i {
-            width: 20px;
-            margin-right: 0.75rem;
-        }
-
-        .main-content {
-            flex: 1;
-            margin-left: 260px;
-            padding: 2rem;
-        }
-
-        .page-header {
-            margin-bottom: 2rem;
-        }
-
-        .page-title {
-            font-size: 1.75rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .page-subtitle {
-            color: var(--text-secondary);
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 0.5rem;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-
-        .card-header {
-            margin-bottom: 1rem;
-        }
-
-        .card-title {
-            font-size: 1.125rem;
-            font-weight: 600;
-        }
-
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .metric-card {
-            background: var(--card-bg);
-            border-radius: 0.5rem;
-            padding: 1.5rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-
-        .metric-value {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .metric-label {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .metric-change {
-            font-size: 0.875rem;
-            margin-top: 0.5rem;
-        }
-
-        .metric-change.positive {
-            color: var(--success-color);
-        }
-
-        .metric-change.negative {
-            color: var(--danger-color);
-        }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-        }
-
-        .data-table th,
-        .data-table td {
-            text-align: left;
-            padding: 0.75rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .data-table th {
-            font-weight: 600;
-            background: var(--secondary-color);
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 0.25rem 0.5rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            border-radius: 0.375rem;
-            text-transform: uppercase;
-        }
-
-        .status-active {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .status-paused {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border: none;
-            border-radius: 0.375rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-
-        .btn-primary {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #2563eb;
-        }
-
-        .loading {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 3rem;
-        }
-
-        .loading-spinner {
-            width: 2rem;
-            height: 2rem;
-            border: 3px solid var(--border-color);
-            border-top: 3px solid var(--primary-color);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .error-message {
-            background: #fef2f2;
-            color: #991b1b;
-            padding: 1rem;
-            border-radius: 0.5rem;
-            border: 1px solid #fecaca;
-            margin-bottom: 1rem;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 0.5rem;
-            border: 1px solid var(--border-color);
-            border-radius: 0.375rem;
-            font-size: 0.875rem;
-        }
-
-        .period-selector {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .period-btn {
-            padding: 0.5rem 1rem;
-            border: 1px solid var(--border-color);
-            background: white;
-            border-radius: 0.375rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .period-btn.active {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                transform: translateX(-100%);
-                transition: transform 0.3s ease;
-            }
-
-            .sidebar.open {
-                transform: translateX(0);
-            }
-
-            .main-content {
-                margin-left: 0;
-                padding: 1rem;
-            }
-
-            .metrics-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <title>Performance Marketing Analytics Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
-    <div class="app-container">
-        <nav class="sidebar">
-            <div class="sidebar-header">
-                <div class="logo">
-                    <i class="fas fa-chart-line"></i>
-                    Revenue Ops
-                </div>
-            </div>
-            <div class="nav-menu">
-                <button class="nav-item active" data-page="dashboard">
-                    <i class="fas fa-tachometer-alt"></i>
-                    Dashboard
-                </button>
-                <button class="nav-item" data-page="companies">
-                    <i class="fas fa-building"></i>
-                    Companies
-                </button>
-                <button class="nav-item" data-page="contacts">
-                    <i class="fas fa-users"></i>
-                    Contacts
-                </button>
-                <button class="nav-item" data-page="opportunities">
-                    <i class="fas fa-handshake"></i>
-                    Opportunities
-                </button>
-                <button class="nav-item" data-page="campaigns">
-                    <i class="fas fa-bullhorn"></i>
-                    Campaigns
-                </button>
-                <button class="nav-item" data-page="attribution">
-                    <i class="fas fa-chart-pie"></i>
-                    Attribution
-                </button>
-                <button class="nav-item" data-page="financial">
-                    <i class="fas fa-dollar-sign"></i>
-                    Financial
-                </button>
-                <a href="/advanced.html" class="nav-item" style="text-decoration: none; color: inherit;">
-                    <i class="fas fa-rocket"></i>
-                    Advanced Analytics
-                </a>
-            </div>
-        </nav>
-
-        <main class="main-content">
-            <div id="dashboard-page" class="page">
-                <div class="page-header">
-                    <h1 class="page-title">Revenue Operations Dashboard</h1>
-                    <p class="page-subtitle">Monitor your revenue performance and key metrics</p>
-                </div>
-
-                <div class="period-selector">
-                    <button class="period-btn active" data-period="7d">7 Days</button>
-                    <button class="period-btn" data-period="30d">30 Days</button>
-                    <button class="period-btn" data-period="90d">90 Days</button>
-                    <button class="period-btn" data-period="1y">1 Year</button>
-                </div>
-
-                <div id="dashboard-loading" class="loading">
-                    <div class="loading-spinner"></div>
-                </div>
-
-                <div id="dashboard-content" class="hidden">
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <div class="metric-value" id="pipeline-value">$0</div>
-                            <div class="metric-label">Pipeline Value</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value" id="revenue-total">$0</div>
-                            <div class="metric-label">Total Revenue</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value" id="marketing-spend">$0</div>
-                            <div class="metric-label">Marketing Spend</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value" id="conversion-rate">0%</div>
-                            <div class="metric-label">Conversion Rate</div>
-                        </div>
+<body class="bg-gray-50">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center py-4">
+                    <h1 class="text-2xl font-bold text-gray-900">Performance Marketing Analytics</h1>
+                    <div class="flex space-x-4">
+                        <button onclick="switchTab('attribution')" id="attribution-tab" 
+                                class="px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg">
+                            Attribution
+                        </button>
+                        <button onclick="switchTab('sql')" id="sql-tab" 
+                                class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-blue-600 rounded-lg">
+                            SQL Analysis
+                        </button>
                     </div>
+                </div>
+            </div>
+        </header>
 
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Top Performing Channels</h3>
+        <!-- Attribution Section -->
+        <div id="attribution-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <h2 class="text-xl font-semibold mb-4">Marketing Attribution Analysis</h2>
+                
+                <div class="flex flex-wrap gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Attribution Model</label>
+                        <select id="attribution-model" class="border border-gray-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="linear">Linear</option>
+                            <option value="first_touch">First Touch</option>
+                            <option value="last_touch">Last Touch</option>
+                            <option value="time_decay">Time Decay</option>
+                            <option value="u_shaped">U-Shaped</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Total Revenue ($)</label>
+                        <input type="number" id="total-revenue" value="10000" 
+                               class="border border-gray-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="runAttribution()" 
+                                class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500">
+                            Analyze
+                        </button>
+                    </div>
+                </div>
+
+                <div id="attribution-results" class="hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-medium mb-4">Attribution Results</h3>
+                            <div id="attribution-table" class="overflow-x-auto">
+                                <!-- Table will be populated by JavaScript -->
+                            </div>
                         </div>
-                        <div id="channels-content">
-                            <table class="data-table">
-                                <thead>
-                                    <tr>
-                                        <th>Channel</th>
-                                        <th>Revenue</th>
-                                        <th>Conversions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="channels-table">
-                                </tbody>
-                            </table>
+                        <div>
+                            <h3 class="text-lg font-medium mb-4">Channel Performance</h3>
+                            <canvas id="attribution-chart" width="400" height="300"></canvas>
                         </div>
                     </div>
                 </div>
-
-                <div id="dashboard-error" class="error-message hidden">
-                    Failed to load dashboard data. Please try again.
-                </div>
             </div>
 
-            <div id="companies-page" class="page hidden">
-                <div class="page-header">
-                    <h1 class="page-title">Companies</h1>
-                    <p class="page-subtitle">Manage your company database</p>
-                </div>
-
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">Company List</h3>
-                    </div>
-                    <div id="companies-loading" class="loading">
-                        <div class="loading-spinner"></div>
-                    </div>
-                    <div id="companies-content" class="hidden">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Company Name</th>
-                                    <th>Industry</th>
-                                    <th>Size</th>
-                                    <th>Created</th>
-                                </tr>
-                            </thead>
-                            <tbody id="companies-table">
-                            </tbody>
-                        </table>
-                    </div>
-                    <div id="companies-error" class="error-message hidden">
-                        Failed to load companies. Please try again.
-                    </div>
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h3 class="text-lg font-medium mb-4">Model Comparison</h3>
+                <button onclick="compareModels()" 
+                        class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 focus:ring-2 focus:ring-green-500 mb-4">
+                    Compare All Models
+                </button>
+                <div id="model-comparison" class="hidden">
+                    <!-- Comparison results will be populated by JavaScript -->
                 </div>
             </div>
+        </div>
 
-            <div id="contacts-page" class="page hidden">
-                <div class="page-header">
-                    <h1 class="page-title">Contacts</h1>
-                    <p class="page-subtitle">Manage your contact database</p>
+        <!-- SQL Analysis Section -->
+        <div id="sql-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <h2 class="text-xl font-semibold mb-4">SQL-Powered Data Analysis</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <div class="lg:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">SQL Query</label>
+                        <textarea id="sql-query" rows="8" 
+                                  class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500 font-mono text-sm"
+                                  placeholder="Enter your SQL query here...">SELECT 
+    channel,
+    SUM(spend) as total_spend,
+    SUM(revenue) as total_revenue,
+    ROUND(SUM(revenue) / NULLIF(SUM(spend), 0), 2) as roas
+FROM campaigns 
+GROUP BY channel 
+ORDER BY roas DESC</textarea>
+                        <div class="flex gap-2 mt-2">
+                            <button onclick="executeSQLQuery()" 
+                                    class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500">
+                                Execute Query
+                            </button>
+                            <button onclick="loadPredefinedQuery()" 
+                                    class="bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700 focus:ring-2 focus:ring-gray-500">
+                                Load Predefined
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Predefined Queries</label>
+                        <div id="predefined-queries" class="space-y-2">
+                            <!-- Predefined queries will be loaded by JavaScript -->
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Database Schema</label>
+                            <button onclick="loadSchema()" 
+                                    class="w-full bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-500 text-sm">
+                                View Tables & Columns
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">Contact List</h3>
+                <div id="sql-results" class="hidden">
+                    <h3 class="text-lg font-medium mb-4">Query Results</h3>
+                    <div id="sql-table" class="overflow-x-auto">
+                        <!-- Results table will be populated by JavaScript -->
                     </div>
-                    <div id="contacts-loading" class="loading">
-                        <div class="loading-spinner"></div>
-                    </div>
-                    <div id="contacts-content" class="hidden">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Company</th>
-                                    <th>Job Title</th>
-                                </tr>
-                            </thead>
-                            <tbody id="contacts-table">
-                            </tbody>
-                        </table>
-                    </div>
-                    <div id="contacts-error" class="error-message hidden">
-                        Failed to load contacts. Please try again.
+                    <div class="mt-4 text-sm text-gray-600">
+                        <span id="sql-stats"></span>
                     </div>
                 </div>
             </div>
-
-            <div id="opportunities-page" class="page hidden">
-                <div class="page-header">
-                    <h1 class="page-title">Opportunities</h1>
-                    <p class="page-subtitle">Track your sales pipeline</p>
-                </div>
-
-                <div class="card">
-                    <div id="opportunities-loading" class="loading">
-                        <div class="loading-spinner"></div>
-                    </div>
-                    <div id="opportunities-content" class="hidden">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Opportunity</th>
-                                    <th>Company</th>
-                                    <th>Amount</th>
-                                    <th>Stage</th>
-                                    <th>Close Date</th>
-                                </tr>
-                            </thead>
-                            <tbody id="opportunities-table">
-                            </tbody>
-                        </table>
-                    </div>
-                    <div id="opportunities-error" class="error-message hidden">
-                        Failed to load opportunities. Please try again.
-                    </div>
-                </div>
-            </div>
-
-            <div id="campaigns-page" class="page hidden">
-                <div class="page-header">
-                    <h1 class="page-title">Campaigns</h1>
-                    <p class="page-subtitle">Monitor marketing campaign performance</p>
-                </div>
-
-                <div class="card">
-                    <div id="campaigns-loading" class="loading">
-                        <div class="loading-spinner"></div>
-                    </div>
-                    <div id="campaigns-content" class="hidden">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Campaign</th>
-                                    <th>Platform</th>
-                                    <th>Status</th>
-                                    <th>Spend</th>
-                                    <th>Impressions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="campaigns-table">
-                            </tbody>
-                        </table>
-                    </div>
-                    <div id="campaigns-error" class="error-message hidden">
-                        Failed to load campaigns. Please try again.
-                    </div>
-                </div>
-            </div>
-
-            <div id="attribution-page" class="page hidden">
-                <div class="page-header">
-                    <h1 class="page-title">Revenue Attribution</h1>
-                    <p class="page-subtitle">Understand revenue attribution across channels</p>
-                </div>
-
-                <div class="card">
-                    <div id="attribution-loading" class="loading">
-                        <div class="loading-spinner"></div>
-                    </div>
-                    <div id="attribution-content" class="hidden">
-                        <p>Attribution analysis will appear here when data is available.</p>
-                    </div>
-                    <div id="attribution-error" class="error-message hidden">
-                        Failed to load attribution data. Please try again.
-                    </div>
-                </div>
-            </div>
-
-            <div id="financial-page" class="page hidden">
-                <div class="page-header">
-                    <h1 class="page-title">Financial Transactions</h1>
-                    <p class="page-subtitle">Track revenue and financial transactions</p>
-                </div>
-
-                <div class="card">
-                    <div id="financial-loading" class="loading">
-                        <div class="loading-spinner"></div>
-                    </div>
-                    <div id="financial-content" class="hidden">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Type</th>
-                                    <th>Amount</th>
-                                    <th>Status</th>
-                                    <th>Description</th>
-                                </tr>
-                            </thead>
-                            <tbody id="financial-table">
-                            </tbody>
-                        </table>
-                    </div>
-                    <div id="financial-error" class="error-message hidden">
-                        Failed to load financial data. Please try again.
-                    </div>
-                </div>
-            </div>
-        </main>
+        </div>
     </div>
 
     <script src="app.js"></script>
