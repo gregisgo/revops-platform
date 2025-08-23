@@ -1,17 +1,23 @@
-// Global variables
-let uploadedData = {
-    spend: null,
-    revenue: null,
-    external: null
+// Global variables for ML platform
+let connectedSources = {
+    googleAds: { status: 'live', lastSync: '2 minutes ago', dataPoints: 15200 },
+    metaAds: { status: 'live', lastSync: '1 minute ago', dataPoints: 28700 },
+    analytics: { status: 'live', lastSync: '30 seconds ago', dataPoints: 4200 }
 };
-let mmmChart = null;
-let saturationChart = null;
-let incrementalityChart = null;
 
-// Tab switching
+let mlModels = {
+    bayesianMMM: { accuracy: 0.942, status: 'production', lastTrained: '2 hours ago' },
+    incrementalityEngine: { confidence: 0.973, status: 'production', lastUpdated: '15 minutes ago' },
+    anomalyDetector: { alerts: 3, status: 'monitoring', scanning: 'continuous' }
+};
+
+let aiInsights = [];
+let activeAlerts = [];
+
+// Tab switching for ML platform
 function switchTab(tab) {
-    const sections = ['upload-section', 'mmm-section', 'incrementality-section'];
-    const tabs = ['upload-tab', 'mmm-tab', 'incrementality-tab'];
+    const sections = ['connectors-section', 'pipeline-section', 'insights-section'];
+    const tabs = ['connectors-tab', 'pipeline-tab', 'insights-tab'];
     
     sections.forEach(sectionId => {
         const section = document.getElementById(sectionId);
@@ -34,342 +40,172 @@ function switchTab(tab) {
     if (activeTab) activeTab.className = 'tab-button active';
 }
 
-// File Upload Handler
-function handleFileUpload(type, input) {
-    const file = input.files[0];
-    if (!file) return;
+// Data Connector Functions
+function showConnectorModal() {
+    const modal = document.createElement('div');
+    modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+    modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000;';
     
-    const statusDiv = document.getElementById(`${type}-status`);
-    statusDiv.innerHTML = `<div style="color: #f59e0b;">📤 Uploading ${file.name}...</div>`;
-    
-    // Simulate file processing
-    setTimeout(() => {
-        uploadedData[type] = {
-            name: file.name,
-            size: file.size,
-            type: file.type,
-            lastModified: file.lastModified
-        };
-        
-        statusDiv.innerHTML = `<div style="color: #16a34a;">✅ ${file.name} uploaded successfully</div>`;
-        updateUploadSummary();
-    }, 1500);
-}
-
-function updateUploadSummary() {
-    const summary = document.getElementById('upload-summary');
-    const content = document.getElementById('summary-content');
-    
-    const uploadCount = Object.values(uploadedData).filter(data => data !== null).length;
-    
-    if (uploadCount > 0) {
-        summary.classList.remove('hidden');
-        
-        let html = `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">`;
-        
-        Object.keys(uploadedData).forEach(type => {
-            const data = uploadedData[type];
-            if (data) {
-                html += `
-                    <div style="background: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #d1d5db;">
-                        <div style="font-weight: 600; color: #0f1419;">${type.charAt(0).toUpperCase() + type.slice(1)} Data</div>
-                        <div style="font-size: 0.9rem; color: #64748b;">${data.name}</div>
-                        <div style="font-size: 0.8rem; color: #9ca3af;">${(data.size / 1024).toFixed(1)} KB</div>
+    modal.innerHTML = `
+        <div style="background: white; border-radius: 12px; padding: 2rem; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h3 style="color: #0f1419; margin: 0; font-size: 1.25rem; font-weight: 600;">Connect New Data Source</h3>
+                <button onclick="this.closest('.fixed').remove()" style="background: none; border: none; font-size: 1.5rem; color: #64748b; cursor: pointer;">×</button>
+            </div>
+            <div style="display: grid; gap: 1rem;">
+                <button class="connector-option" onclick="connectDataSource('tiktok')" style="display: flex; align-items: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; cursor: pointer; width: 100%; text-align: left;">
+                    <div style="width: 40px; height: 40px; background: #000000; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <span style="color: white; font-weight: bold;">TT</span>
                     </div>
-                `;
-            }
-        });
-        
-        html += '</div>';
-        content.innerHTML = html;
-    }
-}
-
-// MMM Analysis Functions
-async function runMMM() {
-    if (!uploadedData.spend || !uploadedData.revenue) {
-        alert('Please upload both spend and revenue data first.');
-        return;
-    }
-    
-    const model = document.getElementById('mmm-model').value;
-    const timeframe = document.getElementById('mmm-timeframe').value;
-    const confidence = document.getElementById('mmm-confidence').value;
-    
-    // Simulate MMM analysis
-    const results = generateMockMMMResults(model, timeframe, confidence);
-    
-    displayMMMResults(results);
-    createMMMCharts(results);
-    
-    document.getElementById('mmm-results').classList.remove('hidden');
-}
-
-function generateMockMMMResults(model, timeframe, confidence) {
-    const channels = ['Google Ads', 'Facebook', 'LinkedIn', 'Email', 'Organic Search'];
-    const mockResults = {
-        model,
-        timeframe,
-        confidence,
-        channels: channels.map(channel => ({
-            name: channel,
-            contribution: Math.random() * 0.4 + 0.1, // 10-50% contribution
-            efficiency: Math.random() * 5 + 1, // 1-6x efficiency
-            saturation: Math.random() * 0.8 + 0.2, // 20-100% saturation
-            adstock: Math.random() * 0.5 + 0.3, // 0.3-0.8 adstock rate
-            roas: Math.random() * 4 + 1 // 1-5x ROAS
-        })),
-        totalRevenue: 250000,
-        modelAccuracy: 0.85 + Math.random() * 0.1 // 85-95% accuracy
-    };
-    
-    return mockResults;
-}
-
-function displayMMMResults(results) {
-    const tableContainer = document.getElementById('mmm-metrics-table');
-    
-    let html = `
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="background: #f8fafc;">
-                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #374151; font-size: 0.875rem;">Channel</th>
-                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #374151; font-size: 0.875rem;">Contribution</th>
-                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #374151; font-size: 0.875rem;">Efficiency</th>
-                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #374151; font-size: 0.875rem;">Saturation</th>
-                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #374151; font-size: 0.875rem;">ROAS</th>
-                </tr>
-            </thead>
-            <tbody>
-    `;
-    
-    results.channels.forEach((channel, index) => {
-        html += `
-            <tr style="border-bottom: 1px solid #e2e8f0;">
-                <td style="padding: 0.75rem; color: #1f2937; font-weight: 500;">${channel.name}</td>
-                <td style="padding: 0.75rem; color: #1f2937;">${(channel.contribution * 100).toFixed(1)}%</td>
-                <td style="padding: 0.75rem; color: #1f2937;">${channel.efficiency.toFixed(2)}x</td>
-                <td style="padding: 0.75rem; color: #1f2937;">${(channel.saturation * 100).toFixed(1)}%</td>
-                <td style="padding: 0.75rem; color: #1f2937;">${channel.roas.toFixed(2)}x</td>
-            </tr>
-        `;
-    });
-    
-    html += '</tbody></table>';
-    tableContainer.innerHTML = html;
-    
-    // Generate insights
-    const insights = generateMMMInsights(results);
-    document.getElementById('mmm-insights').innerHTML = insights;
-}
-
-function generateMMMInsights(results) {
-    const topChannel = results.channels.reduce((prev, current) => 
-        prev.contribution > current.contribution ? prev : current
-    );
-    
-    const mostSaturated = results.channels.reduce((prev, current) => 
-        prev.saturation > current.saturation ? prev : current
-    );
-    
-    return `
-        <ul style="list-style: none; padding: 0; margin: 0;">
-            <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
-                <span style="position: absolute; left: 0; color: #16a34a;">•</span>
-                <strong>${topChannel.name}</strong> is your top-contributing channel at ${(topChannel.contribution * 100).toFixed(1)}% of total revenue
-            </li>
-            <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
-                <span style="position: absolute; left: 0; color: #f59e0b;">•</span>
-                <strong>${mostSaturated.name}</strong> shows ${(mostSaturated.saturation * 100).toFixed(1)}% saturation - consider budget reallocation
-            </li>
-            <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
-                <span style="position: absolute; left: 0; color: #6b5b95;">•</span>
-                Model accuracy: ${(results.modelAccuracy * 100).toFixed(1)}% with ${results.confidence * 100}% confidence intervals
-            </li>
-        </ul>
-    `;
-}
-
-function createMMMCharts(results) {
-    // Contribution Chart
-    const contributionCtx = document.getElementById('mmm-contribution-chart').getContext('2d');
-    if (mmmChart) mmmChart.destroy();
-    
-    mmmChart = new Chart(contributionCtx, {
-        type: 'doughnut',
-        data: {
-            labels: results.channels.map(c => c.name),
-            datasets: [{
-                data: results.channels.map(c => c.contribution * 100),
-                backgroundColor: ['#6b5b95', '#8b7cc8', '#a07cc8', '#64748b', '#9ca3af']
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { position: 'bottom' }
-            }
-        }
-    });
-    
-    // Saturation Chart
-    const saturationCtx = document.getElementById('mmm-saturation-chart').getContext('2d');
-    if (saturationChart) saturationChart.destroy();
-    
-    saturationChart = new Chart(saturationCtx, {
-        type: 'bar',
-        data: {
-            labels: results.channels.map(c => c.name),
-            datasets: [{
-                label: 'Saturation Level',
-                data: results.channels.map(c => c.saturation * 100),
-                backgroundColor: '#6b5b95'
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                y: { beginAtZero: true, max: 100 }
-            },
-            plugins: {
-                legend: { display: false }
-            }
-        }
-    });
-}
-
-// Incrementality Analysis Functions
-function runGeoTest() {
-    const mockResults = {
-        method: 'Geo Testing',
-        testRegions: ['California', 'New York', 'Texas'],
-        controlRegions: ['Florida', 'Illinois', 'Ohio'],
-        liftResults: [
-            { channel: 'Google Ads', lift: 15.3, confidence: 0.95 },
-            { channel: 'Facebook', lift: 8.7, confidence: 0.90 },
-            { channel: 'LinkedIn', lift: 23.1, confidence: 0.98 }
-        ]
-    };
-    
-    displayIncrementalityResults(mockResults);
-}
-
-function runHoldoutAnalysis() {
-    const mockResults = {
-        method: 'Holdout Analysis',
-        holdoutPeriods: ['Week 1-2 March', 'Week 3-4 June'],
-        liftResults: [
-            { channel: 'Google Ads', lift: 12.8, confidence: 0.93 },
-            { channel: 'Facebook', lift: 6.2, confidence: 0.87 },
-            { channel: 'Email', lift: 18.9, confidence: 0.96 }
-        ]
-    };
-    
-    displayIncrementalityResults(mockResults);
-}
-
-function runTimeBasedTest() {
-    const mockResults = {
-        method: 'Time-Based Analysis',
-        periods: ['Q1 vs Q2', 'July vs August'],
-        liftResults: [
-            { channel: 'LinkedIn', lift: 28.4, confidence: 0.97 },
-            { channel: 'Google Ads', lift: 14.2, confidence: 0.91 },
-            { channel: 'Organic Search', lift: 5.6, confidence: 0.82 }
-        ]
-    };
-    
-    displayIncrementalityResults(mockResults);
-}
-
-function displayIncrementalityResults(results) {
-    const tableContainer = document.getElementById('incrementality-table');
-    
-    let html = `
-        <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
-            <div style="font-weight: 600; color: #0f1419; margin-bottom: 0.5rem;">Analysis Method: ${results.method}</div>
-            <div style="font-size: 0.9rem; color: #64748b;">
-                ${results.testRegions ? `Test Regions: ${results.testRegions.join(', ')}` : ''}
-                ${results.holdoutPeriods ? `Holdout Periods: ${results.holdoutPeriods.join(', ')}` : ''}
-                ${results.periods ? `Analysis Periods: ${results.periods.join(', ')}` : ''}
+                    <div>
+                        <div style="font-weight: 600; color: #0f1419;">TikTok Ads</div>
+                        <div style="font-size: 0.9rem; color: #64748b;">Connect TikTok advertising data</div>
+                    </div>
+                </button>
+                <button class="connector-option" onclick="connectDataSource('snapchat')" style="display: flex; align-items: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; cursor: pointer; width: 100%; text-align: left;">
+                    <div style="width: 40px; height: 40px; background: #fffc00; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <span style="color: black; font-weight: bold;">👻</span>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: #0f1419;">Snapchat Ads</div>
+                        <div style="font-size: 0.9rem; color: #64748b;">Connect Snapchat advertising data</div>
+                    </div>
+                </button>
+                <button class="connector-option" onclick="connectDataSource('pinterest')" style="display: flex; align-items: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; cursor: pointer; width: 100%; text-align: left;">
+                    <div style="width: 40px; height: 40px; background: #bd081c; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                        <span style="color: white; font-weight: bold;">P</span>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: #0f1419;">Pinterest Ads</div>
+                        <div style="font-size: 0.9rem; color: #64748b;">Connect Pinterest advertising data</div>
+                    </div>
+                </button>
             </div>
         </div>
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="background: #f8fafc;">
-                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #374151; font-size: 0.875rem;">Channel</th>
-                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #374151; font-size: 0.875rem;">Incremental Lift</th>
-                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #374151; font-size: 0.875rem;">Confidence</th>
-                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #374151; font-size: 0.875rem;">Status</th>
-                </tr>
-            </thead>
-            <tbody>
     `;
     
-    results.liftResults.forEach(result => {
-        const status = result.confidence > 0.95 ? 'High Confidence' : result.confidence > 0.90 ? 'Medium Confidence' : 'Low Confidence';
-        const statusColor = result.confidence > 0.95 ? '#16a34a' : result.confidence > 0.90 ? '#f59e0b' : '#ef4444';
-        
-        html += `
-            <tr style="border-bottom: 1px solid #e2e8f0;">
-                <td style="padding: 0.75rem; color: #1f2937; font-weight: 500;">${result.channel}</td>
-                <td style="padding: 0.75rem; color: #1f2937; font-weight: 600;">+${result.lift.toFixed(1)}%</td>
-                <td style="padding: 0.75rem; color: #1f2937;">${(result.confidence * 100).toFixed(1)}%</td>
-                <td style="padding: 0.75rem; color: ${statusColor}; font-weight: 500;">${status}</td>
-            </tr>
-        `;
-    });
-    
-    html += '</tbody></table>';
-    tableContainer.innerHTML = html;
-    
-    // Create incrementality chart
-    createIncrementalityChart(results);
-    
-    document.getElementById('incrementality-results').classList.remove('hidden');
+    document.body.appendChild(modal);
 }
 
-function createIncrementalityChart(results) {
-    const ctx = document.getElementById('incrementality-chart').getContext('2d');
-    if (incrementalityChart) incrementalityChart.destroy();
+function connectDataSource(platform) {
+    alert(`Connecting to ${platform}... This would normally open OAuth flow.`);
+    document.querySelector('.fixed').remove();
+}
+
+// AI Insights Functions
+function implementRecommendation(recommendationType) {
+    switch(recommendationType) {
+        case 'budget-shift':
+            alert('🤖 Implementing budget reallocation... This would normally integrate with your ad platforms to automatically shift $5K from Display to Search campaigns.');
+            break;
+        default:
+            alert('🤖 Implementing recommendation... This would normally execute the optimization automatically.');
+    }
+}
+
+function viewDetailedAnalysis(analysisType) {
+    switch(analysisType) {
+        case 'email-social-lift':
+            alert('📊 Opening detailed cross-channel analysis... This would show granular data on email-to-social lift patterns.');
+            break;
+        default:
+            alert('📊 Loading detailed analysis...');
+    }
+}
+
+function startAudienceTest(testType) {
+    switch(testType) {
+        case 'lookalike-expansion':
+            alert('🎯 Setting up audience test... This would create lookalike campaigns in your ad accounts automatically.');
+            break;
+        default:
+            alert('🎯 Starting audience test...');
+    }
+}
+
+// Real-time data simulation
+function simulateRealTimeUpdates() {
+    // Simulate live data updates
+    setInterval(() => {
+        // Update data point counters
+        const counters = document.querySelectorAll('[style*="847,230"], [style*="15.2K"], [style*="28.7K"], [style*="4.2K"]');
+        counters.forEach(counter => {
+            const currentValue = parseInt(counter.textContent.replace(/[^\d]/g, ''));
+            const newValue = currentValue + Math.floor(Math.random() * 10);
+            counter.textContent = counter.textContent.replace(/[\d,]+/, newValue.toLocaleString());
+        });
+        
+        // Update sync times
+        const syncTimes = document.querySelectorAll('[style*="Last sync:"]');
+        syncTimes.forEach(sync => {
+            const minutes = Math.floor(Math.random() * 5) + 1;
+            sync.innerHTML = sync.innerHTML.replace(/\d+ \w+ ago/, `${minutes} minute${minutes > 1 ? 's' : ''} ago`);
+        });
+    }, 30000); // Update every 30 seconds
+}
+
+// ML Platform Status Functions
+function updatePipelineStatus() {
+    const statuses = ['RUNNING', 'ACTIVE', 'LIVE'];
+    const colors = ['#16a34a', '#f59e0b', '#6b5b95'];
     
-    incrementalityChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: results.liftResults.map(r => r.channel),
-            datasets: [{
-                label: 'Incremental Lift (%)',
-                data: results.liftResults.map(r => r.lift),
-                backgroundColor: results.liftResults.map(r => 
-                    r.confidence > 0.95 ? '#16a34a' : r.confidence > 0.90 ? '#f59e0b' : '#ef4444'
-                )
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                y: { beginAtZero: true }
-            },
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    callbacks: {
-                        afterLabel: function(context) {
-                            const confidence = results.liftResults[context.dataIndex].confidence;
-                            return `Confidence: ${(confidence * 100).toFixed(1)}%`;
-                        }
-                    }
-                }
-            }
+    document.querySelectorAll('.pipeline-stage').forEach((stage, index) => {
+        const statusBadge = stage.querySelector('[style*="position: absolute"]');
+        if (statusBadge) {
+            statusBadge.style.background = colors[index % colors.length];
+            statusBadge.textContent = statuses[index % statuses.length];
         }
     });
+}
+
+// AI Assistant Chat Function
+function handleAIChat() {
+    const input = document.querySelector('input[placeholder*="Ask about"]');
+    if (input) {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const question = e.target.value;
+                if (question.trim()) {
+                    simulateAIResponse(question);
+                    e.target.value = '';
+                }
+            }
+        });
+    }
+}
+
+function simulateAIResponse(question) {
+    const responses = [
+        "Based on your recent data patterns, I recommend testing a 15% budget increase in Google Search while reducing Display spend by the same amount.",
+        "Your Facebook campaigns show strong performance on weekends. Consider increasing weekend bids by 20-30%.",
+        "Email campaigns are providing significant lift to your paid social performance. Keep email frequency consistent for optimal cross-channel synergy.",
+        "LinkedIn shows untapped potential with your current audience segments. Consider expanding targeting to similar job titles."
+    ];
+    
+    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+    
+    // Create response bubble (this would be more sophisticated in a real app)
+    const chatContainer = document.querySelector('.ai-chat');
+    const responseDiv = document.createElement('div');
+    responseDiv.style.cssText = 'background: rgba(255,255,255,0.15); border-radius: 8px; padding: 1rem; margin: 1rem 0; font-size: 0.9rem; line-height: 1.5;';
+    responseDiv.textContent = randomResponse;
+    
+    chatContainer.insertBefore(responseDiv, chatContainer.lastElementChild);
 }
 
 // Initialize the app
 document.addEventListener('DOMContentLoaded', function() {
-    // Set default tab to upload
-    switchTab('upload');
+    // Set default tab to connectors
+    switchTab('connectors');
+    
+    // Start real-time updates
+    simulateRealTimeUpdates();
+    
+    // Initialize AI chat handler
+    handleAIChat();
+    
+    // Update pipeline status
+    updatePipelineStatus();
+    
+    console.log('🤖 MarketingAI platform initialized successfully!');
 });
